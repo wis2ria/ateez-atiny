@@ -50,7 +50,7 @@
       {
         "date": "2026-12-03",
         "title": "AAA 前夕，四位成員來台聚餐",
-        "text": "為了在高雄舉行的 AAA，ATEEZ 提前來台。崔傘、星化、友榮、鍾浩一起去吃韓式料理，這是他們點的菜，想吃同款可以照著點。",
+        "text": "為了在高雄舉行的 AAA，ATEEZ 提前來台。崔傘、星化、友榮、鍾浩一起去「讚呀正宗韓式烤肉」吃飯，這是他們點的菜，想吃同款可以照著點。座位是這樣坐的：一邊是鍾浩、崔傘、星化，對面是工作人員、友榮和保鑣。",
         "details": [
           "厚切五花肉 8 份",
           "黃金烘蛋 2 顆",
@@ -63,12 +63,16 @@
         ],
         "links": [
           {
-            "label": "餐廳位置（Google 地圖）",
+            "label": "讚呀正宗韓式烤肉（Google 地圖）",
             "url": "https://maps.app.goo.gl/ErTcPuypYzDBDVjz8"
           },
           {
-            "label": "消息來源（Threads）",
+            "label": "消息來源：點菜（Threads）",
             "url": "https://www.threads.com/share/BCSVCYZ1k8"
+          },
+          {
+            "label": "消息來源：座位（Threads）",
+            "url": "https://www.threads.com/share/_f2GmjirH"
           }
         ],
         "tier": "精選"
