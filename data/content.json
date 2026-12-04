@@ -43,6 +43,38 @@
       }
     ]
   },
+  "tmi": {
+    "heading": "TMI",
+    "lead": "跟著 ATEEZ 的小日常。",
+    "items": [
+      {
+        "date": "2026-12-03",
+        "title": "AAA 前夕，四位成員在台北聚餐",
+        "text": "為了 AAA，ATEEZ 提前來台。崔傘、星化、友榮、鍾浩一起去吃韓式料理，這是他們點的菜，想吃同款可以照著點。",
+        "details": [
+          "厚切五花肉 8 份",
+          "黃金烘蛋 2 顆",
+          "海鮮煎餅（大份）",
+          "海鮮豆腐湯",
+          "海鮮大醬湯",
+          "可樂 6 罐",
+          "真露燒酒 2 罐",
+          "白飯 4 碗"
+        ],
+        "links": [
+          {
+            "label": "餐廳位置（Google 地圖）",
+            "url": "https://maps.app.goo.gl/ErTcPuypYzDBDVjz8"
+          },
+          {
+            "label": "消息來源（Threads）",
+            "url": "https://www.threads.com/share/BCSVCYZ1k8"
+          }
+        ],
+        "tier": "精選"
+      }
+    ]
+  },
   "more": {
     "heading": "想看更多",
     "lead": "喜歡的話，官方頻道上還有很多。",

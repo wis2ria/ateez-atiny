@@ -40,6 +40,33 @@ content:
                 type: select
                 options:
                   values: [精選, 完整]
+      - name: tmi
+        label: TMI
+        type: object
+        fields:
+          - { name: heading, label: 標題, type: string }
+          - { name: lead, label: 標題下的一句話, type: string }
+          - name: items
+            label: TMI 條目
+            type: object
+            list: true
+            fields:
+              - { name: date, label: 日期（例如 2026-12-03）, type: string }
+              - { name: title, label: 標題, type: string }
+              - { name: text, label: 內容, type: text }
+              - { name: details, label: 細項（一行一項，可留空）, type: string, list: true }
+              - name: links
+                label: 連結（地點、來源）
+                type: object
+                list: true
+                fields:
+                  - { name: label, label: 顯示文字, type: string }
+                  - { name: url, label: 網址, type: string }
+              - name: tier
+                label: 顯示層級
+                type: select
+                options:
+                  values: [精選, 完整]
       - name: more
         label: 想看更多
         type: object

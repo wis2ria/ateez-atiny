@@ -225,6 +225,55 @@ h2 {
   color: var(--accent);
 }
 
+.tmi { margin-top: 88px; }
+
+.tmi-list { display: grid; gap: 20px; }
+
+.tmi-item {
+  padding: 24px;
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+}
+
+.tmi-date {
+  display: block;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+
+.tmi-title { margin-top: 6px; font-size: 20px; line-height: 1.4; }
+
+.tmi-text { margin-top: 10px; }
+
+.tmi-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.tmi-details li {
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 14px;
+  color: var(--text-dim);
+}
+
+.tmi-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 18px;
+  font-size: 15px;
+}
+
+.tmi-links a { color: var(--accent); }
+.tmi-links a::after { content: " ↗"; }
+
 .more {
   margin: 88px 0 72px;
   padding: 32px 24px;

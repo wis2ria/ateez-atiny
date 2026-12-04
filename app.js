@@ -85,10 +85,53 @@
     return typeof url === "string" && /^https:\/\//.test(url);
   }
 
+  function isFeatured(entry) {
+    return !entry.tier || entry.tier === "精選";
+  }
+
+  function buildTmi(entry) {
+    var item = el("li", "tmi-item");
+    if (entry.date) {
+      var time = el("time", "tmi-date", entry.date);
+      time.dateTime = entry.date;
+      item.appendChild(time);
+    }
+    item.appendChild(el("h3", "tmi-title", entry.title));
+    if (entry.text) item.appendChild(el("p", "tmi-text", entry.text));
+
+    var details = (entry.details || []).filter(function (d) {
+      return typeof d === "string" && d.trim();
+    });
+    if (details.length) {
+      var ul = el("ul", "tmi-details");
+      details.forEach(function (d) {
+        ul.appendChild(el("li", "", d));
+      });
+      item.appendChild(ul);
+    }
+
+    var links = (entry.links || []).filter(function (l) {
+      return l && isSafeLink(l.url);
+    });
+    if (links.length) {
+      var row = el("p", "tmi-links");
+      links.forEach(function (l) {
+        var a = el("a", "", l.label || l.url);
+        a.href = l.url;
+        a.target = "_blank";
+        a.rel = "noopener";
+        row.appendChild(a);
+      });
+      item.appendChild(row);
+    }
+    return item;
+  }
+
   function render(data) {
     var site = data.site || {};
     var mustWatch = data.mustWatch || {};
     var more = data.more || {};
+    var tmi = data.tmi || {};
 
     if (site.name) {
       setText("site-name", site.name);
@@ -104,6 +147,24 @@
     (mustWatch.videos || []).filter(isShown).forEach(function (video, index) {
       list.appendChild(buildVideo(video, index));
     });
+
+    // TMI：新的排前面，沒有任何條目就整段不顯示。
+    var tmiItems = (tmi.items || [])
+      .filter(function (entry) {
+        return entry && typeof entry.title === "string" && isFeatured(entry);
+      })
+      .sort(function (a, b) {
+        return String(b.date || "").localeCompare(String(a.date || ""));
+      });
+    if (tmiItems.length) {
+      setText("tmi-heading", tmi.heading);
+      setText("tmi-lead", tmi.lead);
+      var tmiList = document.getElementById("tmi-list");
+      tmiItems.forEach(function (entry) {
+        tmiList.appendChild(buildTmi(entry));
+      });
+      document.getElementById("tmi").hidden = false;
+    }
 
     setText("more-heading", more.heading);
     setText("more-lead", more.lead);
