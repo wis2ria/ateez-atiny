@@ -91,11 +91,6 @@
 
   function buildTmi(entry) {
     var item = el("li", "tmi-item");
-    if (entry.date) {
-      var time = el("time", "tmi-date", entry.date);
-      time.dateTime = entry.date;
-      item.appendChild(time);
-    }
     item.appendChild(el("h3", "tmi-title", entry.title));
     if (entry.text) item.appendChild(el("p", "tmi-text", entry.text));
 
@@ -148,20 +143,46 @@
       list.appendChild(buildVideo(video, index));
     });
 
-    // TMI：新的排前面，沒有任何條目就整段不顯示。
-    var tmiItems = (tmi.items || [])
-      .filter(function (entry) {
-        return entry && typeof entry.title === "string" && isFeatured(entry);
-      })
-      .sort(function (a, b) {
-        return String(b.date || "").localeCompare(String(a.date || ""));
-      });
+    // TMI 時間軸：同一天的排在一起，新的日期在上面，沒填日期的放最後。
+    // 同一天裡照資料檔的順序排。
+    var tmiItems = (tmi.items || []).filter(function (entry) {
+      return entry && typeof entry.title === "string" && isFeatured(entry);
+    });
     if (tmiItems.length) {
       setText("tmi-heading", tmi.heading);
       setText("tmi-lead", tmi.lead);
-      var tmiList = document.getElementById("tmi-list");
+      var days = {};
+      var order = [];
       tmiItems.forEach(function (entry) {
-        tmiList.appendChild(buildTmi(entry));
+        var key = entry.date || "";
+        if (!days[key]) {
+          days[key] = [];
+          order.push(key);
+        }
+        days[key].push(entry);
+      });
+      order.sort(function (a, b) {
+        if (!a) return 1;
+        if (!b) return -1;
+        return b.localeCompare(a);
+      });
+      var tmiList = document.getElementById("tmi-list");
+      order.forEach(function (key) {
+        var day = el("li", "tmi-day");
+        var label;
+        if (key) {
+          label = el("time", "tmi-date", key.replace(/-/g, "."));
+          label.dateTime = key;
+        } else {
+          label = el("span", "tmi-date", "日期未定");
+        }
+        day.appendChild(label);
+        var entries = el("ul", "tmi-entries");
+        days[key].forEach(function (entry) {
+          entries.appendChild(buildTmi(entry));
+        });
+        day.appendChild(entries);
+        tmiList.appendChild(day);
       });
       document.getElementById("tmi").hidden = false;
     }
