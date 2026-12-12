@@ -225,6 +225,176 @@ h2 {
   color: var(--accent);
 }
 
+/* 近期行程：月曆 */
+.schedule { margin-top: 96px; }
+
+.cal {
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+.cal-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.cal-month {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.cal-nav button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: none;
+  color: var(--text);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.cal-nav button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.cal-nav button:disabled { opacity: 0.3; cursor: default; }
+.cal-nav button:focus-visible,
+.cal-day:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.cal-wd {
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-dim);
+  padding-bottom: 4px;
+}
+
+.cal-day {
+  min-width: 0;
+  min-height: 52px;
+  border-radius: 8px;
+  padding: 4px 6px;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.2;
+  color: var(--text-dim);
+  background: none;
+  border: 0;
+  text-align: start;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cal-day.blank { visibility: hidden; }
+.cal-day.has { background: rgba(242, 181, 68, 0.16); color: var(--text); cursor: pointer; }
+.cal-day.has .num { color: var(--accent); font-weight: 700; }
+.cal-day.today { box-shadow: inset 0 0 0 1.5px var(--text); }
+.cal-day.past.has { background: rgba(242, 181, 68, 0.07); }
+.cal-day.past .num,
+.cal-day.past .lab,
+.cal-day.past .ics { opacity: 0.55; }
+.cal-day.sel { background: var(--accent); color: var(--accent-ink); }
+.cal-day.sel .num,
+.cal-day.sel .lab,
+.cal-day.sel .ics { color: var(--accent-ink); opacity: 1; }
+
+.lab {
+  font-size: 12px;
+  line-height: 1.25;
+  color: var(--text);
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.ic {
+  width: 1.1em;
+  height: 1.1em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ics { display: flex; gap: 2px; color: var(--accent); font-size: 14px; }
+
+.cal-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+.cal-legend span,
+.tag { display: inline-flex; align-items: center; gap: 5px; }
+.cal-legend .ic,
+.tag .ic { color: var(--accent); }
+
+.schedule-list { margin-top: 20px; border-top: 1px solid var(--line); }
+
+.schedule-item {
+  display: grid;
+  gap: 4px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 16px;
+}
+
+.schedule-item.hl {
+  background: rgba(242, 181, 68, 0.08);
+  box-shadow: -12px 0 0 rgba(242, 181, 68, 0.08), 12px 0 0 rgba(242, 181, 68, 0.08);
+}
+
+.schedule-item.done { opacity: 0.55; }
+
+.schedule-when {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.schedule-time { font-size: 14px; color: var(--text-dim); }
+
+.schedule-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+
+.schedule-title {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.schedule-place { font-size: 15px; }
+.schedule-note,
+.schedule-empty { font-size: 15px; color: var(--text-dim); }
+.schedule-empty { padding: 16px 0; }
+
+.schedule-updated { margin-top: 14px; font-size: 13px; color: var(--text-dim); }
+
+@media (max-width: 560px) {
+  .cal { padding: 12px 8px; }
+  .cal-day { min-height: 44px; align-items: center; padding: 4px 0; }
+  .lab { display: none; }
+  .ics { font-size: 13px; }
+}
+
 .more {
   margin: 88px 0 72px;
   padding: 32px 24px;
@@ -280,6 +450,10 @@ h2 {
   .video-item:nth-child(even) { grid-template-columns: 1fr 1.5fr; }
   .video-item:nth-child(even) .player { order: 2; }
   .more-links { max-width: 520px; }
+  .schedule { margin-top: 120px; }
+  .cal { padding: 24px; }
+  .cal-day { min-height: 72px; }
+  .schedule-item { grid-template-columns: 180px 1fr; gap: 24px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

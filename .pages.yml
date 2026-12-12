@@ -40,6 +40,33 @@ content:
                 type: select
                 options:
                   values: [精選, 完整]
+      - name: schedule
+        label: 近期行程（月曆）
+        type: object
+        fields:
+          - { name: heading, label: 標題, type: string }
+          - { name: lead, label: 標題下的一句話, type: string }
+          - { name: updated, label: 最後更新日期（顯示在列表下方）, type: string }
+          - name: events
+            label: 行程
+            type: object
+            list: true
+            fields:
+              - { name: when, label: 列表顯示的日期（例如 12/25（五）或 2/2–3）, type: string }
+              - { name: time, label: 時間（台灣時間，例如 18:30 或 全天，可留空）, type: string }
+              - { name: start, label: 開始日期（YYYY-MM-DD）, type: string }
+              - { name: until, label: 結束日期（YYYY-MM-DD，單日就跟開始日期一樣）, type: string }
+              - { name: tba, label: 日期未定（勾了就只出現在列表，不標在月曆格子上）, type: boolean }
+              - { name: short, label: 月曆格子裡的短名稱, type: string }
+              - { name: title, label: 完整名稱, type: string }
+              - { name: members, label: 出演成員（可留空）, type: string }
+              - { name: place, label: 地點（可留空）, type: string }
+              - name: kind
+                label: 類型
+                type: select
+                options:
+                  values: [舞台, 巡演, 發行, 電視, YouTube, EVENT]
+              - { name: note, label: 補充說明（可留空）, type: text }
       - name: more
         label: 想看更多
         type: object
