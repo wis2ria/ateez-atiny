@@ -219,10 +219,17 @@
 
       var list = document.getElementById("schedule-list");
       list.replaceChildren();
-      var mine = events.filter(function (event) {
+      var inMonth = events.filter(function (event) {
         return monthKey(event.start) <= key && monthKey(event.until) >= key;
       });
-      if (!mine.length) list.appendChild(el("li", "schedule-empty", "這個月還沒有公布的行程。"));
+      var mine = inMonth.filter(function (event) {
+        return event.until >= today || (selected && onDay(event, selected));
+      });
+      if (!mine.length) {
+        list.appendChild(el("li", "schedule-empty", inMonth.length
+          ? "這個月的行程都已結束，點日曆上的日期可以查看。"
+          : "這個月還沒有公布的行程。"));
+      }
       mine.forEach(function (event) {
         var item = el("li", "schedule-item");
         if (selected && onDay(event, selected)) item.classList.add("hl");
