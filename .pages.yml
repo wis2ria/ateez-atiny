@@ -19,6 +19,7 @@ content:
         label: 入坑必看
         type: object
         fields:
+          - { name: hidden, label: 隱藏這個區塊, type: boolean }
           - { name: heading, label: 標題, type: string }
           - { name: lead, label: 標題下的一句話, type: string }
           - name: videos

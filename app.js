@@ -292,6 +292,7 @@
     setText("unofficial-notice", site.unofficialNotice);
     setText("footer-notice", site.footerNotice);
 
+    document.getElementById("must-watch").hidden = mustWatch.hidden === true;
     setText("must-watch-heading", mustWatch.heading);
     setText("must-watch-lead", mustWatch.lead);
     var list = document.getElementById("video-list");

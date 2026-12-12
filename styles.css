@@ -456,6 +456,9 @@ h2 {
   .schedule-item { grid-template-columns: 180px 1fr; gap: 24px; }
 }
 
+/* 入坑必看隱藏時，行程就是第一個區塊，不用再空一大段 */
+.must-watch[hidden] + .schedule { margin-top: 0; }
+
 @media (prefers-reduced-motion: reduce) {
   .play-icon { transition: none; }
 }

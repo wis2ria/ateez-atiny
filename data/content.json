@@ -6,6 +6,7 @@
     "footerNotice": "本網站為粉絲自發彙整，純屬分享用途，並不擁有任何影片的版權。版權皆歸屬於影片中可見的權利人。"
   },
   "mustWatch": {
+    "hidden": true,
     "heading": "入坑必看",
     "lead": "先看這幾支，每支只要幾分鐘。",
     "videos": [
