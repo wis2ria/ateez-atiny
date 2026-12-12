@@ -331,6 +331,11 @@ h2 {
 }
 
 .ics { display: flex; gap: 2px; color: var(--accent); font-size: 14px; }
+.mems { font-size: 13px; line-height: 1.2; letter-spacing: 1px; }
+.cal-day.past .mems { opacity: 0.55; }
+.cal-day.sel .mems { opacity: 1; }
+.cal-members { margin-top: 6px; }
+.mem { font-size: 14px; }
 
 .cal-legend {
   display: flex;
@@ -393,6 +398,7 @@ h2 {
   .cal-day { min-height: 44px; align-items: center; padding: 4px 0; }
   .lab { display: none; }
   .ics { font-size: 13px; }
+  .mems { font-size: 11px; letter-spacing: 0; }
 }
 
 .more {

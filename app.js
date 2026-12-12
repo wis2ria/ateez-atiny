@@ -96,6 +96,32 @@
  "EVENT":'<path d="M4 8a2 2 0 0 0 2-2h12a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H6a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2"/>'
 };
 
+  // 成員代表圖：用 ANITEEZ 角色的動物，以一般 emoji 表示（不是官方角色圖）。
+  var MEMBERS = [
+    ["Hongjoong", "\u{1F43F}\uFE0F"],
+    ["Seonghwa", "\u{1F430}"],
+    ["Yunho", "\u{1F436}"],
+    ["Yeosang", "\u{1F429}"],
+    ["San", "\u{1F431}"],
+    ["Mingi", "\u{1F425}"],
+    ["Wooyoung", "\u{1F408}\u200D\u2B1B"],
+    ["Jongho", "\u{1F43B}"]
+  ];
+
+  function memberEmoji(name) {
+    var key = String(name || "").trim().toLowerCase();
+    for (var i = 0; i < MEMBERS.length; i++) {
+      if (MEMBERS[i][0].toLowerCase() === key) return MEMBERS[i][1];
+    }
+    return "";
+  }
+
+  function memberNames(event) {
+    if (!event.members) return [];
+    return String(event.members).split(/[、,，\/]/).map(function (n) { return n.trim(); })
+      .filter(function (n) { return n !== ""; });
+  }
+
   var ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
   function icon(kind) {
@@ -170,6 +196,13 @@
       item.appendChild(document.createTextNode(kind));
       legend.appendChild(item);
     });
+    var memberLegend = document.getElementById("cal-members");
+    MEMBERS.forEach(function (member) {
+      var item = el("span");
+      item.appendChild(el("span", "mem", member[1]));
+      item.appendChild(document.createTextNode(member[0]));
+      memberLegend.appendChild(item);
+    });
 
     function onDay(event, day) {
       return !event.tba && event.start <= day && event.until >= day;
@@ -211,6 +244,14 @@
             .filter(function (kind, n, all) { return all.indexOf(kind) === n; })
             .forEach(function (kind) { icons.appendChild(icon(kind)); });
           cell.appendChild(icons);
+          var who = [];
+          on.forEach(function (event) {
+            memberNames(event).forEach(function (name) {
+              var mark = memberEmoji(name);
+              if (mark && who.indexOf(mark) < 0) who.push(mark);
+            });
+          });
+          if (who.length) cell.appendChild(el("span", "mems", who.join("")));
           cell.appendChild(el("span", "lab", on.map(function (event) { return event.short || event.title; }).join("・")));
           cell.addEventListener("click", pick(day));
         }
@@ -248,7 +289,12 @@
         head.appendChild(tag);
         head.appendChild(el("h3", "schedule-title", event.title));
         body.appendChild(head);
-        if (event.members) body.appendChild(el("p", "schedule-place", "出演成員：" + event.members));
+        if (event.members) {
+          body.appendChild(el("p", "schedule-place", "出演成員：" + memberNames(event).map(function (name) {
+            var mark = memberEmoji(name);
+            return mark ? mark + " " + name : name;
+          }).join("、")));
+        }
         if (event.place) body.appendChild(el("p", "schedule-place", event.place));
         if (event.note) body.appendChild(el("p", "schedule-note", event.note));
         item.appendChild(body);
