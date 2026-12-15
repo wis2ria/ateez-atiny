@@ -47,7 +47,7 @@
   "schedule": {
     "heading": "近期行程",
     "lead": "時間都是台灣時間，整理自 KQ 官網行程表、官方公告和新聞，實際以官方公告為準。",
-    "updated": "2026/12/12",
+    "updated": "2026/12/16",
     "events": [
       {
         "when": "12/3（四）",
@@ -74,6 +74,19 @@
         "place": "",
         "kind": "YouTube",
         "note": ""
+      },
+      {
+        "when": "12/4（五）",
+        "time": "",
+        "start": "2026-12-04",
+        "until": "2026-12-04",
+        "tba": false,
+        "short": "DOOMSDAY",
+        "title": "ATEEZ × Marvel Rivals 合作單曲「DOOMSDAY」",
+        "members": "",
+        "place": "",
+        "kind": "發行",
+        "note": "和遊戲《Marvel Rivals》合作的單曲。"
       },
       {
         "when": "12/5（六）",
@@ -178,6 +191,19 @@
         "place": "韓國一山 KINTEX",
         "kind": "舞台",
         "note": "ATEEZ 在第二天出演，轉播時間還沒公布。"
+      },
+      {
+        "when": "12/31（四）",
+        "time": "19:50",
+        "start": "2026-12-31",
+        "until": "2026-12-31",
+        "tba": false,
+        "short": "MBC 가요대제전",
+        "title": "2026 MBC 가요대제전 : 샤라웃（MBC 歌謠大祭典）",
+        "members": "",
+        "place": "",
+        "kind": "舞台",
+        "note": "12/14 公布的 37 組出演陣容裡有 ATEEZ。"
       },
       {
         "when": "1/22–24",
