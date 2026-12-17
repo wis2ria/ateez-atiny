@@ -47,7 +47,7 @@
   "schedule": {
     "heading": "近期行程",
     "lead": "時間都是台灣時間，整理自 KQ 官網行程表、官方公告和新聞，實際以官方公告為準。",
-    "updated": "2026/12/16",
+    "updated": "2026/12/18",
     "events": [
       {
         "when": "12/3（四）",
@@ -165,6 +165,19 @@
         "place": "",
         "kind": "EVENT",
         "note": "KQ 官網只寫了這個名稱，內容還沒公布。"
+      },
+      {
+        "when": "12/16（三）",
+        "time": "",
+        "start": "2026-12-16",
+        "until": "2026-12-16",
+        "tba": false,
+        "short": "9트쫑",
+        "title": "YouTube〈9트쫑〉第 2 季",
+        "members": "San、Wooyoung",
+        "place": "",
+        "kind": "YouTube",
+        "note": "第 2 季第一集，這季由 Wooyoung 擔任主 MC。"
       },
       {
         "when": "12/19（六）",
