@@ -18,13 +18,33 @@
   </header>
 
   <main>
-    <section class="must-watch" aria-labelledby="must-watch-heading">
+    <p id="load-error" class="load-error" hidden></p>
+
+    <section class="must-watch" id="must-watch" aria-labelledby="must-watch-heading">
       <div class="section-head">
         <h2 id="must-watch-heading"></h2>
         <p id="must-watch-lead"></p>
       </div>
       <ol id="video-list" class="video-list"></ol>
-      <p id="load-error" class="load-error" hidden></p>
+    </section>
+
+    <section class="schedule" id="schedule" aria-labelledby="schedule-heading" hidden>
+      <div class="section-head">
+        <h2 id="schedule-heading"></h2>
+        <p id="schedule-lead"></p>
+      </div>
+      <div class="cal">
+        <div class="cal-nav">
+          <button type="button" id="cal-prev" aria-label="上個月">‹</button>
+          <p class="cal-month" id="cal-month" aria-live="polite"></p>
+          <button type="button" id="cal-next" aria-label="下個月">›</button>
+        </div>
+        <div class="cal-grid" id="cal-grid"></div>
+        <p class="cal-legend" id="cal-legend"></p>
+        <p class="cal-legend cal-members" id="cal-members"></p>
+      </div>
+      <ol id="schedule-list" class="schedule-list"></ol>
+      <p id="schedule-updated" class="schedule-updated"></p>
     </section>
 
     <section class="tmi" id="tmi" aria-labelledby="tmi-heading" hidden>

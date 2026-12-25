@@ -85,6 +85,246 @@
     return typeof url === "string" && /^https:\/\//.test(url);
   }
 
+  // ---- 近期行程（月曆） ----
+  // 圖示是寫死在這裡的 SVG，資料檔只用類型名稱來挑圖示，不會把資料當成 HTML。
+  var ICONS={
+ "舞台":'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',
+ "巡演":'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/>',
+ "發行":'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/>',
+ "電視":'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M8 2l4 4 4-4"/>',
+ "YouTube":'<rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.5v5l4.5-2.5z"/>',
+ "EVENT":'<path d="M4 8a2 2 0 0 0 2-2h12a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H6a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2"/>'
+};
+
+  // 成員代表圖：用 ANITEEZ 角色的動物，以一般 emoji 表示（不是官方角色圖）。
+  var MEMBERS = [
+    ["Hongjoong", "\u{1F43F}\uFE0F"],
+    ["Seonghwa", "\u{1F430}"],
+    ["Yunho", "\u{1F436}"],
+    ["Yeosang", "\u{1F429}"],
+    ["San", "\u{1F431}"],
+    ["Mingi", "\u{1F425}"],
+    ["Wooyoung", "\u{1F408}\u200D\u2B1B"],
+    ["Jongho", "\u{1F43B}"]
+  ];
+
+  function memberEmoji(name) {
+    var key = String(name || "").trim().toLowerCase();
+    for (var i = 0; i < MEMBERS.length; i++) {
+      if (MEMBERS[i][0].toLowerCase() === key) return MEMBERS[i][1];
+    }
+    return "";
+  }
+
+  function memberNames(event) {
+    if (!event.members) return [];
+    return String(event.members).split(/[、,，\/]/).map(function (n) { return n.trim(); })
+      .filter(function (n) { return n !== ""; });
+  }
+
+  var ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+  function icon(kind) {
+    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("class", "ic");
+    svg.setAttribute("aria-hidden", "true");
+    svg.innerHTML = ICONS[kind] || ICONS.EVENT;
+    return svg;
+  }
+
+  function todayInTaipei() {
+    try {
+      return new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Taipei" });
+    } catch (e) {
+      return new Date().toISOString().slice(0, 10);
+    }
+  }
+
+  function monthKey(date) {
+    return date.slice(0, 7);
+  }
+
+  function isValidEvent(event) {
+    return (
+      event &&
+      typeof event.title === "string" &&
+      event.title !== "" &&
+      ISO_DATE.test(event.start || "") &&
+      ISO_DATE.test(event.until || "") &&
+      event.start <= event.until
+    );
+  }
+
+  function eventMonths(events) {
+    var months = [];
+    events.forEach(function (event) {
+      var y = +event.start.slice(0, 4);
+      var m = +event.start.slice(5, 7);
+      var endY = +event.until.slice(0, 4);
+      var endM = +event.until.slice(5, 7);
+      while (y < endY || (y === endY && m <= endM)) {
+        var key = y + "-" + pad(m);
+        if (months.indexOf(key) < 0) months.push(key);
+        m += 1;
+        if (m > 12) { m = 1; y += 1; }
+      }
+    });
+    return months.sort();
+  }
+
+  function renderSchedule(schedule) {
+    var events = (schedule.events || []).filter(isValidEvent);
+    if (!events.length) return;
+    var today = todayInTaipei();
+    var months = eventMonths(events);
+    var index = months.indexOf(monthKey(today));
+    if (index < 0) {
+      index = 0;
+      while (index < months.length - 1 && months[index] < monthKey(today)) index += 1;
+    }
+    var selected = null;
+
+    setText("schedule-heading", schedule.heading);
+    setText("schedule-lead", schedule.lead);
+    if (schedule.updated) setText("schedule-updated", "最後更新：" + schedule.updated);
+
+    var legend = document.getElementById("cal-legend");
+    Object.keys(ICONS).forEach(function (kind) {
+      var item = el("span");
+      item.appendChild(icon(kind));
+      item.appendChild(document.createTextNode(kind));
+      legend.appendChild(item);
+    });
+    var memberLegend = document.getElementById("cal-members");
+    MEMBERS.forEach(function (member) {
+      var item = el("span");
+      item.appendChild(el("span", "mem", member[1]));
+      item.appendChild(document.createTextNode(member[0]));
+      memberLegend.appendChild(item);
+    });
+
+    function onDay(event, day) {
+      return !event.tba && event.start <= day && event.until >= day;
+    }
+
+    function draw() {
+      var key = months[index];
+      var y = +key.slice(0, 4);
+      var m = +key.slice(5, 7);
+      setText("cal-month", y + " 年 " + m + " 月");
+      document.getElementById("cal-prev").disabled = index === 0;
+      document.getElementById("cal-next").disabled = index === months.length - 1;
+
+      var grid = document.getElementById("cal-grid");
+      grid.replaceChildren();
+      "日一二三四五六".split("").forEach(function (w) {
+        grid.appendChild(el("div", "cal-wd", w));
+      });
+      var first = new Date(y, m - 1, 1).getDay();
+      var days = new Date(y, m, 0).getDate();
+      for (var i = 0; i < first; i++) grid.appendChild(el("div", "cal-day blank"));
+      for (var d = 1; d <= days; d++) {
+        var day = key + "-" + pad(d);
+        var on = events.filter(function (event) { return onDay(event, day); });
+        var cell = el(on.length ? "button" : "div", "cal-day");
+        if (day === today) cell.classList.add("today");
+        if (day < today) cell.classList.add("past");
+        if (day === selected) cell.classList.add("sel");
+        cell.appendChild(el("span", "num", String(d)));
+        if (on.length) {
+          cell.type = "button";
+          cell.classList.add("has");
+          cell.setAttribute(
+            "aria-label",
+            m + "月" + d + "日：" + on.map(function (event) { return event.title; }).join("、")
+          );
+          var icons = el("span", "ics");
+          on.map(function (event) { return event.kind; })
+            .filter(function (kind, n, all) { return all.indexOf(kind) === n; })
+            .forEach(function (kind) { icons.appendChild(icon(kind)); });
+          cell.appendChild(icons);
+          var who = [];
+          on.forEach(function (event) {
+            memberNames(event).forEach(function (name) {
+              var mark = memberEmoji(name);
+              if (mark && who.indexOf(mark) < 0) who.push(mark);
+            });
+          });
+          if (who.length) cell.appendChild(el("span", "mems", who.join("")));
+          cell.appendChild(el("span", "lab", on.map(function (event) { return event.short || event.title; }).join("・")));
+          cell.addEventListener("click", pick(day));
+        }
+        grid.appendChild(cell);
+      }
+
+      var list = document.getElementById("schedule-list");
+      list.replaceChildren();
+      var inMonth = events.filter(function (event) {
+        return monthKey(event.start) <= key && monthKey(event.until) >= key;
+      });
+      var mine = inMonth.filter(function (event) {
+        return event.until >= today || (selected && onDay(event, selected));
+      });
+      if (!mine.length) {
+        list.appendChild(el("li", "schedule-empty", inMonth.length
+          ? "這個月的行程都已結束，點日曆上的日期可以查看。"
+          : "這個月還沒有公布的行程。"));
+      }
+      mine.forEach(function (event) {
+        var item = el("li", "schedule-item");
+        if (selected && onDay(event, selected)) item.classList.add("hl");
+        var ended = event.until < today;
+        if (ended) item.classList.add("done");
+        var when = el("div");
+        when.appendChild(el("p", "schedule-when", event.when || event.start));
+        if (event.time) when.appendChild(el("p", "schedule-time", event.time));
+        if (ended) when.appendChild(el("p", "schedule-time", "已結束"));
+        item.appendChild(when);
+        var body = el("div");
+        var head = el("div", "schedule-head");
+        var tag = el("span", "tag");
+        tag.appendChild(icon(event.kind));
+        tag.appendChild(document.createTextNode(event.kind || "EVENT"));
+        head.appendChild(tag);
+        head.appendChild(el("h3", "schedule-title", event.title));
+        body.appendChild(head);
+        if (event.members) {
+          body.appendChild(el("p", "schedule-place", "出演成員：" + memberNames(event).map(function (name) {
+            var mark = memberEmoji(name);
+            return mark ? mark + " " + name : name;
+          }).join("、")));
+        }
+        if (event.place) body.appendChild(el("p", "schedule-place", event.place));
+        if (event.note) body.appendChild(el("p", "schedule-note", event.note));
+        item.appendChild(body);
+        list.appendChild(item);
+      });
+    }
+
+    function pick(day) {
+      return function () {
+        selected = selected === day ? null : day;
+        draw();
+        var target = document.querySelector(".schedule-item.hl");
+        if (target) {
+          var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          target.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "nearest" });
+        }
+      };
+    }
+
+    document.getElementById("cal-prev").addEventListener("click", function () {
+      if (index > 0) { index -= 1; selected = null; draw(); }
+    });
+    document.getElementById("cal-next").addEventListener("click", function () {
+      if (index < months.length - 1) { index += 1; selected = null; draw(); }
+    });
+
+    draw();
+    document.getElementById("schedule").hidden = false;
+  }
+
   function isFeatured(entry) {
     return !entry.tier || entry.tier === "精選";
   }
@@ -136,12 +376,15 @@
     setText("unofficial-notice", site.unofficialNotice);
     setText("footer-notice", site.footerNotice);
 
+    document.getElementById("must-watch").hidden = mustWatch.hidden === true;
     setText("must-watch-heading", mustWatch.heading);
     setText("must-watch-lead", mustWatch.lead);
     var list = document.getElementById("video-list");
     (mustWatch.videos || []).filter(isShown).forEach(function (video, index) {
       list.appendChild(buildVideo(video, index));
     });
+
+    renderSchedule(data.schedule || {});
 
     // TMI 時間軸：同一天的排在一起，新的日期在上面，沒填日期的放最後。
     // 同一天裡照資料檔的順序排。
