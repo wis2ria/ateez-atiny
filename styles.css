@@ -777,10 +777,9 @@ h2 {
 }
 
 /* ATEEZ 是誰 */
-.about { margin: 24px 0 72px; text-align: center; }
+.about { margin: 24px 0 72px; }
 .about[hidden] { display: none; }
-.about-text { display: grid; gap: 14px; margin: 18px auto 0; max-width: 36em; text-wrap: balance; }
-.about-text span { display: inline-block; }
+.about-text { display: grid; gap: 14px; margin-top: 18px; max-width: 40em; }
 
 /* 年表：左邊一條線，右側（手機在上方）年份跳轉 */
 .timeline { position: relative; max-width: 760px; margin: 0 auto 72px; }
