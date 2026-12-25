@@ -769,7 +769,14 @@
   function renderAbout(about) {
     if (!about.heading || !about.text) return;
     setText("about-heading", about.heading);
-    addParagraphs(document.getElementById("about-text"), about.text);
+    var box = document.getElementById("about-text");
+    addParagraphs(box, about.text);
+    // 置中的文字優先在標點後面換行，不要切在詞的中間。
+    Array.prototype.forEach.call(box.children, function (p) {
+      var parts = p.textContent.match(/[^，。；！？]+[，。；！？]*/g) || [];
+      p.replaceChildren();
+      parts.forEach(function (part) { p.appendChild(el("span", "", part)); });
+    });
     document.getElementById("about").hidden = false;
   }
 
