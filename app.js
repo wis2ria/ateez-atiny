@@ -329,10 +329,50 @@
     return !entry.tier || entry.tier === "精選";
   }
 
+  function cleanList(list) {
+    return (Array.isArray(list) ? list : []).filter(function (x) {
+      return typeof x === "string" && x.trim();
+    });
+  }
+
+  function seatRow(names) {
+    var row = el("div", "tmi-seat-row");
+    names.forEach(function (n) {
+      row.appendChild(el("span", "tmi-seat", n));
+    });
+    return row;
+  }
+
+  // 「原始出處」的圖示：直播訊號。
+  function liveIcon() {
+    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("class", "tmi-origin-icon");
+    svg.setAttribute("aria-label", "原始出處");
+    svg.setAttribute("role", "img");
+    svg.innerHTML =
+      '<circle cx="12" cy="12" r="2.2"/>' +
+      '<path d="M8.2 15.8a5.4 5.4 0 0 1 0-7.6M15.8 8.2a5.4 5.4 0 0 1 0 7.6M5.4 18.6a9.3 9.3 0 0 1 0-13.2M18.6 5.4a9.3 9.3 0 0 1 0 13.2"/>';
+    return svg;
+  }
+
   function buildTmi(entry) {
     var item = el("li", "tmi-item");
+    var names = tmiMembers(entry);
+    if (names.length) {
+      var who = el("p", "tmi-who");
+      names.forEach(function (name) {
+        var mark = MEMBERS[TMI_MEMBERS.indexOf(name)];
+        who.appendChild(el("span", "tmi-who-name", (mark ? mark[1] + " " : "") + name));
+      });
+      item.appendChild(who);
+    }
     item.appendChild(el("h3", "tmi-title", entry.title));
-    if (entry.text) item.appendChild(el("p", "tmi-text", entry.text));
+    // 內文跟標題一樣（只差句號）就不重複顯示。
+    var text = String(entry.text || "").trim();
+    if (text && text.replace(/[。.]$/, "") !== entry.title.trim()) {
+      item.appendChild(el("p", "tmi-text", text));
+    }
 
     var details = (entry.details || []).filter(function (d) {
       return typeof d === "string" && d.trim();
@@ -345,11 +385,31 @@
       item.appendChild(ul);
     }
 
+    var seating = entry.seating || {};
+    var top = cleanList(seating.top);
+    var bottom = cleanList(seating.bottom);
+    if (top.length || bottom.length) {
+      var seat = el("figure", "tmi-seating");
+      seat.appendChild(el("figcaption", "tmi-seating-label", "座位示意"));
+      seat.appendChild(seatRow(top));
+      seat.appendChild(el("div", "tmi-table", "桌子"));
+      seat.appendChild(seatRow(bottom));
+      item.appendChild(seat);
+    }
+
     var links = (entry.links || []).filter(function (l) {
       return l && isSafeLink(l.url);
     });
-    if (links.length) {
+    var origin = String(entry.origin || "").trim();
+    if (links.length || origin) {
       var row = el("p", "tmi-links");
+      if (origin) {
+        var o = el("span", "tmi-origin");
+        o.appendChild(liveIcon());
+        o.appendChild(document.createTextNode(origin));
+        o.title = "原始出處";
+        row.appendChild(o);
+      }
       links.forEach(function (l) {
         var a = el("a", "", l.label || l.url);
         a.href = l.url;
@@ -362,6 +422,11 @@
     return item;
   }
 
+  // 同一份 app.js 給首頁和 TMI 分頁共用：頁面上有哪個區塊才畫哪個。
+  function has(id) {
+    return !!document.getElementById(id);
+  }
+
   function render(data) {
     var site = data.site || {};
     var mustWatch = data.mustWatch || {};
@@ -370,12 +435,20 @@
 
     if (site.name) {
       setText("site-name", site.name);
-      document.title = site.name;
+      var pageTitle = document.body.getAttribute("data-title");
+      document.title = pageTitle ? pageTitle + "｜" + site.name : site.name;
     }
-    document.getElementById("preview-banner").hidden = !site.preview;
+    if (has("preview-banner")) document.getElementById("preview-banner").hidden = !site.preview;
     setText("unofficial-notice", site.unofficialNotice);
     setText("footer-notice", site.footerNotice);
 
+    if (has("must-watch")) renderMustWatch(mustWatch);
+    if (has("schedule")) renderSchedule(data.schedule || {});
+    if (has("tmi")) renderTmi(tmi);
+    if (has("more")) renderMore(more);
+  }
+
+  function renderMustWatch(mustWatch) {
     document.getElementById("must-watch").hidden = mustWatch.hidden === true;
     setText("must-watch-heading", mustWatch.heading);
     setText("must-watch-lead", mustWatch.lead);
@@ -383,20 +456,82 @@
     (mustWatch.videos || []).filter(isShown).forEach(function (video, index) {
       list.appendChild(buildVideo(video, index));
     });
+  }
 
-    renderSchedule(data.schedule || {});
+  // TMI 的成員篩選用中文名，順序和圖示跟行程月曆的 MEMBERS 一致。
+  var TMI_MEMBERS = ["弘中", "星化", "潤浩", "呂尚", "崔傘", "旼琦", "友榮", "鍾浩"];
 
-    // TMI 時間軸：同一天的排在一起，新的日期在上面，沒填日期的放最後。
-    // 同一天裡照資料檔的順序排。
+  function tmiMembers(entry) {
+    return cleanList(entry.members).map(function (n) { return n.trim(); });
+  }
+
+  // 搜尋時比對的文字：標題、內容、細項、座位、出處、成員、連結文字。
+  function tmiSearchText(entry) {
+    var seating = entry.seating || {};
+    return [entry.title, entry.text, entry.origin, entry.date]
+      .concat(cleanList(entry.details), cleanList(seating.top), cleanList(seating.bottom), tmiMembers(entry))
+      .concat((entry.links || []).map(function (l) { return l && l.label; }))
+      .filter(Boolean)
+      .join(" ")
+      .toLowerCase();
+  }
+
+  function renderTmi(tmi) {
     var tmiItems = (tmi.items || []).filter(function (entry) {
       return entry && typeof entry.title === "string" && isFeatured(entry);
     });
-    if (tmiItems.length) {
-      setText("tmi-heading", tmi.heading);
-      setText("tmi-lead", tmi.lead);
+    if (!tmiItems.length) return;
+    setText("tmi-lead", tmi.lead);
+    tmiItems.forEach(function (entry) {
+      entry._search = tmiSearchText(entry);
+    });
+
+    var state = { member: "", query: "" };
+    var tmiList = document.getElementById("tmi-list");
+    var empty = document.getElementById("tmi-empty");
+    var count = document.getElementById("tmi-count");
+
+    // 成員篩選按鈕：八位都列出來，還沒有 TMI 的成員點了會顯示找不到。
+    var filters = document.getElementById("tmi-members");
+    var used = TMI_MEMBERS;
+    var chips = [];
+    function addChip(value, label) {
+      var chip = el("button", "tmi-chip", label);
+      chip.type = "button";
+      chip.setAttribute("aria-pressed", value === state.member ? "true" : "false");
+      chip.addEventListener("click", function () {
+        state.member = value;
+        chips.forEach(function (c) {
+          c.button.setAttribute("aria-pressed", c.value === value ? "true" : "false");
+        });
+        draw();
+      });
+      chips.push({ value: value, button: chip });
+      filters.appendChild(chip);
+    }
+    addChip("", "全部");
+    used.forEach(function (name) {
+      var mark = MEMBERS[TMI_MEMBERS.indexOf(name)];
+      addChip(name, (mark ? mark[1] + " " : "") + name);
+    });
+
+    var search = document.getElementById("tmi-search");
+    search.addEventListener("input", function () {
+      state.query = search.value.trim().toLowerCase();
+      draw();
+    });
+
+    // 時間軸：同一天的排在一起，新的日期在上面，沒填日期的放最後；同一天裡照資料檔的順序。
+    function draw() {
+      var words = state.query.split(/\s+/).filter(Boolean);
+      var shown = tmiItems.filter(function (entry) {
+        if (state.member && tmiMembers(entry).indexOf(state.member) < 0) return false;
+        return words.every(function (w) { return entry._search.indexOf(w) >= 0; });
+      });
+
       var days = {};
       var order = [];
-      tmiItems.forEach(function (entry) {
+      shown.forEach(function (entry) {
         var key = entry.date || "";
         if (!days[key]) {
           days[key] = [];
@@ -409,7 +544,8 @@
         if (!b) return -1;
         return b.localeCompare(a);
       });
-      var tmiList = document.getElementById("tmi-list");
+
+      tmiList.replaceChildren();
       order.forEach(function (key) {
         var day = el("li", "tmi-day");
         var label;
@@ -427,9 +563,18 @@
         day.appendChild(entries);
         tmiList.appendChild(day);
       });
-      document.getElementById("tmi").hidden = false;
+
+      var filtered = state.member || words.length;
+      count.textContent = filtered ? "找到 " + shown.length + " 則" : "共 " + tmiItems.length + " 則";
+      empty.hidden = shown.length > 0;
+      tmiList.hidden = shown.length === 0;
     }
 
+    draw();
+    document.getElementById("tmi").hidden = false;
+  }
+
+  function renderMore(more) {
     setText("more-heading", more.heading);
     setText("more-lead", more.lead);
     var links = document.getElementById("more-links");
