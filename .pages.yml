@@ -89,7 +89,9 @@ content:
                 type: select
                 options:
                   values: [弘中, 星化, 潤浩, 呂尚, 崔傘, 旼琦, 友榮, 鍾浩]
-              - { name: korean, label: 韓文名, type: string }
+              - { name: fullName, label: 中文全名（點進去後的標題）, type: string }
+              - { name: korean, label: 韓文名（卡片上）, type: string }
+              - { name: koreanFull, label: 韓文全名（點進去後）, type: string }
               - { name: birthday, label: 生日（YYYY-MM-DD）, type: string }
               - { name: role, label: 擔當, type: string }
               - { name: intro, label: 你的一句話介紹（可留空，留空就不顯示）, type: text }

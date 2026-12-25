@@ -664,10 +664,11 @@
       emoji.setAttribute("aria-hidden", "true");
       head.appendChild(emoji);
       var headText = el("div");
-      var title = el("h2", "member-detail-name", name);
+      var title = el("h2", "member-detail-name", p.profile.fullName || name);
       title.tabIndex = -1;
       headText.appendChild(title);
-      headText.appendChild(el("p", "member-alias", names(p)));
+      headText.appendChild(el("p", "member-alias",
+        [p.mark[2], p.profile.koreanFull || p.profile.korean].filter(Boolean).join("・")));
       head.appendChild(headText);
       detail.appendChild(head);
 
