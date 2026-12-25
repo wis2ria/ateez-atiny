@@ -464,7 +464,39 @@
     if (has("schedule")) renderSchedule(data.schedule || {});
     if (has("tmi")) renderTmi(tmi);
     if (has("members")) renderMembers(data);
+    if (has("about")) renderAbout(data.about || {});
+    if (has("timeline")) renderTimeline(data.timeline || {});
     if (has("more")) renderMore(more);
+    if (has("schedule-link")) linkSchedule(data.schedule || {});
+  }
+
+  // 最近的一場行程：電腦在滑鼠移到按鈕時提示，手機沒有滑鼠，改放在月曆上方（由 CSS 決定）。
+  function showNextEvent(schedule, link) {
+    var today = todayInTaipei();
+    var next = (schedule.events || []).filter(function (event) {
+      return isValidEvent(event) && !event.tba && event.until >= today;
+    }).sort(function (a, b) { return a.start.localeCompare(b.start); })[0];
+    if (!next) return;
+    // 巡演的短名只有城市，前面補「巡演」才看得懂。
+    var name = next.short ? (next.kind === "巡演" ? "巡演 " : "") + next.short : next.title;
+    ["next-tip", "next-line"].forEach(function (id) {
+      var box = document.getElementById(id);
+      box.appendChild(el("span", "next-label", next.start <= today ? "今天" : "下一個行程"));
+      box.appendChild(el("span", "next-date", next.when || next.start));
+      box.appendChild(el("span", "", name));
+      box.hidden = false;
+    });
+    link.setAttribute("aria-describedby", "next-tip");
+  }
+
+  // 沒有行程時區塊不會出現，按鈕也跟著收起來。
+  function linkSchedule(schedule) {
+    var link = document.getElementById("schedule-link");
+    link.hidden = document.getElementById("schedule").hidden;
+    showNextEvent(schedule, link);
+    // 內容是載入後才長出來的，直接開 index.html#schedule 時要在這裡補捲動。
+    var target = location.hash && document.getElementById(location.hash.slice(1));
+    if (target) target.scrollIntoView();
   }
 
   function renderMustWatch(mustWatch) {
@@ -632,6 +664,18 @@
       grid.appendChild(li);
     });
     setText("members-lead", section.lead);
+
+    // 單一成員頁上方的切換列：「全部」回到八張卡片，其他直接換成那位成員。
+    var switcher = document.getElementById("member-switch");
+    var tabs = [];
+    function addTab(key, label) {
+      var tab = el("a", "tmi-chip", label);
+      tab.href = "#" + key;
+      tabs.push({ key: key, link: tab });
+      switcher.appendChild(tab);
+    }
+    addTab("", "全部");
+    profiles.forEach(function (p) { addTab(slug(p), p.mark[1] + " " + p.mark[0]); });
     var sourceLine = document.getElementById("members-source");
     (section.sources || []).filter(function (s) {
       return s && s.label && isSafeLink(s.url);
@@ -651,23 +695,50 @@
       detail.appendChild(box);
     }
 
-    // 只列個人行程（有標成員的）：還沒結束的在前、由近到遠；結束的在後、新的在前。
+    // 只列個人行程（有標成員的），跟首頁近期行程一樣由早到晚。
     function ownEvents(name) {
-      var own = events.filter(function (event) { return memberNames(event).indexOf(name) >= 0; });
-      var coming = own.filter(function (event) { return event.until >= today; });
-      var past = own.filter(function (event) { return event.until < today; });
-      coming.sort(function (a, b) { return a.start.localeCompare(b.start); });
-      past.sort(function (a, b) { return b.start.localeCompare(a.start); });
-      return coming.concat(past);
+      return events.filter(function (event) {
+        return memberNames(event).indexOf(name) >= 0;
+      }).sort(function (a, b) { return a.start.localeCompare(b.start); });
+    }
+
+    // 已結束的先收起來，按按鈕才顯示。
+    function buildOwnSchedule(own) {
+      var box = el("div");
+      var list = el("ol", "schedule-list");
+      var past = [];
+      own.forEach(function (event) {
+        var item = buildScheduleItem(event, today, false);
+        if (event.until < today) {
+          item.hidden = true;
+          past.push(item);
+        }
+        list.appendChild(item);
+      });
+      if (past.length === own.length) {
+        list.appendChild(el("li", "schedule-empty", "目前沒有新的個人行程。"));
+      }
+      if (past.length) {
+        var open = false;
+        var label = "看已結束的行程（" + past.length + "）";
+        var toggle = el("button", "past-toggle", label);
+        toggle.type = "button";
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.addEventListener("click", function () {
+          open = !open;
+          past.forEach(function (item) { item.hidden = !open; });
+          toggle.textContent = open ? "收起已結束的行程" : label;
+          toggle.setAttribute("aria-expanded", String(open));
+        });
+        box.appendChild(toggle);
+      }
+      box.appendChild(list);
+      return box;
     }
 
     function drawDetail(p) {
       var name = p.mark[0];
       detail.replaceChildren();
-
-      var back = el("a", "member-back", "← 八位成員");
-      back.href = "#";
-      detail.appendChild(back);
 
       var head = el("div", "member-head");
       var emoji = el("span", "member-emoji", p.mark[1]);
@@ -696,14 +767,7 @@
       detail.appendChild(facts);
       if (p.profile.intro) detail.appendChild(el("p", "member-intro", p.profile.intro));
 
-      var own = ownEvents(name);
-      if (own.length) {
-        var list = el("ol", "schedule-list");
-        own.forEach(function (event) { list.appendChild(buildScheduleItem(event, today, false)); });
-        block("個人行程", list);
-      } else {
-        block("個人行程", el("p", "member-empty", "目前沒有個人行程。"));
-      }
+      block("個人行程", buildOwnSchedule(ownEvents(name)));
       var more = el("a", "member-more", "團體行程看首頁月曆 →");
       more.href = "./#schedule";
       detail.lastChild.appendChild(more);
@@ -720,18 +784,26 @@
       return title;
     }
 
-    function show(moveFocus) {
+    function show(changed) {
       var key = location.hash.slice(1).toLowerCase();
       var picked = profiles.filter(function (p) { return slug(p) === key; })[0];
+      var switching = !detail.hidden;
       grid.hidden = !!picked;
       document.getElementById("members-source").hidden = !!picked;
       detail.hidden = !picked;
+      switcher.hidden = !picked;
+      tabs.forEach(function (tab) {
+        if (picked && tab.key === key) tab.link.setAttribute("aria-current", "page");
+        else tab.link.removeAttribute("aria-current");
+      });
       document.title = picked ? picked.mark[0] + "｜" + baseTitle : baseTitle;
       if (picked) {
         var title = drawDetail(picked);
-        if (moveFocus) title.focus({ preventScroll: true });
-        detail.scrollIntoView({ block: "start" });
-      } else if (moveFocus) {
+        // 在切換列之間換人時，畫面和焦點都留在原地，可以一直點下去。
+        if (switching) return;
+        if (changed) title.focus({ preventScroll: true });
+        switcher.scrollIntoView({ block: "start" });
+      } else if (changed) {
         window.scrollTo(0, 0);
       }
     }
@@ -739,6 +811,261 @@
     window.addEventListener("hashchange", function () { show(true); });
     document.getElementById("members").hidden = false;
     show(false);
+  }
+
+  // 一行一段；空行略過。
+  function addParagraphs(box, text, className) {
+    String(text || "").split(/\n+/).forEach(function (line) {
+      if (line.trim()) box.appendChild(el("p", className, line.trim()));
+    });
+  }
+
+  // 滑鼠移到連結時，用 X 官方的嵌入頁預覽貼文；圖片由 X 載入，網站不存圖。
+  // 手機沒有滑鼠，直接點開貼文。預覽載入失敗時會自己收起來，連結不受影響。
+  var X_POST = /^https:\/\/(?:x|twitter)\.com\/\w+\/status\/(\d+)/;
+  var X_EMBED = "https://platform.twitter.com";
+  var PREVIEW_WIDTH = 300;
+
+  function addPostPreview(link, list, postUrl) {
+    var match = X_POST.exec(postUrl || "");
+    if (!match || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    var box, frame, height = 0, ready = false, active = false, failTimer;
+
+    function place() {
+      // 放在整排標籤的右邊，才不會蓋住其他版本；畫面不夠高就等比例縮小。
+      var scale = Math.min(1, (window.innerHeight - 24) / (height || 1));
+      var shown = height ? height * scale : 60;
+      var chips = list.getBoundingClientRect();
+      var right = list.lastElementChild.getBoundingClientRect().right;
+      frame.style.transform = "scale(" + scale + ")";
+      box.style.width = PREVIEW_WIDTH * scale + "px";
+      box.style.height = shown + "px";
+      box.style.left = Math.max(12, Math.min(right + 16, window.innerWidth - PREVIEW_WIDTH * scale - 12)) + "px";
+      box.style.top = Math.max(12, Math.min(chips.top - shown / 2, window.innerHeight - shown - 12)) + "px";
+    }
+
+    function load() {
+      if (box) return;
+      box = el("div", "post-preview", "載入預覽中…");
+      box.setAttribute("aria-hidden", "true");
+      box.hidden = true;
+      frame = document.createElement("iframe");
+      frame.tabIndex = -1;
+      frame.title = "貼文預覽";
+      frame.src = X_EMBED + "/embed/Tweet.html?dnt=true&theme=dark&lang=zh-tw&id=" + match[1];
+      box.appendChild(frame);
+      document.body.appendChild(box);
+      window.addEventListener("message", function (event) {
+        if (event.origin !== X_EMBED || event.source !== frame.contentWindow) return;
+        var message = event.data && event.data["twttr.embed"];
+        var params = (message && message.params && message.params[0]) || {};
+        if (message && message.method === "twttr.private.resize" && params.height > 0) {
+          height = params.height;
+          frame.style.height = height + "px";
+          ready = true;
+          box.classList.add("is-ready");
+          if (active) place();
+        }
+      });
+    }
+
+    function show() {
+      load();
+      active = true;
+      box.hidden = false;
+      place();
+      clearTimeout(failTimer);
+      failTimer = setTimeout(function () { if (!ready) hide(); }, 10000);
+    }
+
+    function hide() {
+      active = false;
+      clearTimeout(failTimer);
+      if (box) box.hidden = true;
+    }
+
+    // 滑鼠進到這一排就先載入，移到各版本時比較快出現。
+    list.addEventListener("mouseenter", load);
+    link.addEventListener("mouseenter", show);
+    link.addEventListener("mouseleave", hide);
+    link.addEventListener("focus", show);
+    link.addEventListener("blur", hide);
+    link.addEventListener("keydown", function (event) { if (event.key === "Escape") hide(); });
+    window.addEventListener("scroll", hide, { passive: true });
+  }
+
+  function renderAbout(about) {
+    if (!about.heading || !about.text) return;
+    setText("about-heading", about.heading);
+    addParagraphs(document.getElementById("about-text"), about.text);
+    var facts = el("dl", "about-facts");
+    (about.facts || []).forEach(function (fact) {
+      if (!fact || !fact.label || !fact.text) return;
+      var row = el("div");
+      row.appendChild(el("dt", "", fact.label));
+      var value = el("dd", "", fact.text);
+      var tags = (fact.tags || []).filter(function (tag) { return tag && tag.text; });
+      if (tags.length) {
+        var list = el("ul", "about-tags");
+        tags.forEach(function (tag) {
+          var li = el("li");
+          var chip = el(isSafeLink(tag.url) ? "a" : "span", "tag", tag.text);
+          if (chip.tagName === "A") {
+            chip.href = tag.url;
+            chip.target = "_blank";
+            chip.rel = "noopener";
+            addPostPreview(chip, list, tag.preview || tag.url);
+          }
+          li.appendChild(chip);
+          list.appendChild(li);
+        });
+        value.appendChild(list);
+      }
+      row.appendChild(value);
+      facts.appendChild(row);
+    });
+    if (facts.children.length) document.getElementById("about").appendChild(facts);
+    document.getElementById("about").hidden = false;
+  }
+
+  // ---- 年表（時間軸） ----
+  // 日期可以是 YYYY-MM-DD 或 YYYY-MM；沒填日期的歸在最前面的「出道前」。
+  var TIMELINE_DATE = /^\d{4}-\d{2}(-\d{2})?$/;
+  var ALBUM_KINDS = ["韓國專輯", "日本專輯"];
+
+  function renderTimeline(timeline) {
+    var items = (timeline.items || []).filter(function (item) {
+      return item && typeof item.title === "string" && item.title &&
+        (!item.date || TIMELINE_DATE.test(item.date));
+    });
+    if (!items.length) return;
+    // 沒日期的照資料檔順序放最前面，其他由舊到新。
+    items = items.map(function (item, n) { return { item: item, n: n }; }).sort(function (a, b) {
+      return (a.item.date || "").localeCompare(b.item.date || "") || a.n - b.n;
+    }).map(function (x) { return x.item; });
+
+    var today = todayInTaipei();
+    var list = document.getElementById("timeline-list");
+    var years = document.getElementById("timeline-years");
+    var count = document.getElementById("timeline-count");
+    setText("timeline-lead", timeline.lead);
+
+    var FILTERS = [
+      ["★ 大事記", function (item) { return item.star === true; }],
+      ["韓國專輯", function (item) { return item.kind === "韓國專輯"; }],
+      ["日本專輯", function (item) { return item.kind === "日本專輯"; }],
+      ["全部", function () { return true; }]
+    ];
+    var chips = FILTERS.map(function (filter, index) {
+      var chip = el("button", "tmi-chip", filter[0]);
+      chip.type = "button";
+      chip.addEventListener("click", function () { draw(index); });
+      document.getElementById("timeline-filters").appendChild(chip);
+      return chip;
+    });
+
+    function buildEntry(item) {
+      var entry = el("li", "tl-item" + (item.star ? " star" : ""));
+      var meta = el("p", "tl-meta");
+      if (item.date) {
+        var time = el("time", "tl-date", item.date.length > 7
+          ? item.date.slice(5).replace("-", ".")
+          : +item.date.slice(5, 7) + " 月");
+        time.dateTime = item.date;
+        meta.appendChild(time);
+      }
+      if (item.kind) meta.appendChild(el("span", "tag", item.kind));
+      if (item.date && item.date > today) meta.appendChild(el("span", "tag tag-task", "即將到來"));
+      entry.appendChild(meta);
+      var isAlbum = ALBUM_KINDS.indexOf(item.kind) >= 0;
+      entry.appendChild(el("h3", "tl-title", isAlbum ? "《" + item.title.replace(/（(.+)）$/, "》（$1）") + (/）$/.test(item.title) ? "" : "》") : item.title));
+      addParagraphs(entry, item.text, "tl-text");
+      if (item.songs) entry.appendChild(el("p", "tl-songs", "代表歌曲：" + item.songs));
+      if (YOUTUBE_ID.test(item.youtubeId || "")) {
+        var player = buildPlayer({ title: item.title, youtubeId: item.youtubeId });
+        player.classList.add("tl-player");
+        entry.appendChild(player);
+      }
+      var links = (item.links || []).filter(function (l) { return l && isSafeLink(l.url); });
+      if (links.length) {
+        var row = el("p", "tmi-links tl-links");
+        links.forEach(function (l) {
+          var a = el("a", "", l.label || l.url);
+          a.href = l.url;
+          a.target = "_blank";
+          a.rel = "noopener";
+          row.appendChild(a);
+        });
+        entry.appendChild(row);
+      }
+      return entry;
+    }
+
+    function draw(active) {
+      chips.forEach(function (chip, n) { chip.setAttribute("aria-pressed", n === active ? "true" : "false"); });
+      var shown = items.filter(FILTERS[active][1]);
+      count.textContent = "共 " + shown.length + " 件";
+      list.replaceChildren();
+      years.replaceChildren();
+      var current = null;
+      var entries;
+      shown.forEach(function (item) {
+        var year = item.date ? item.date.slice(0, 4) : "出道前";
+        if (year !== current) {
+          current = year;
+          var section = el("section", "tl-year");
+          section.id = item.date ? "y" + year : "before";
+          section.appendChild(el("h2", "tl-year-title", year));
+          entries = el("ol", "tl-items");
+          section.appendChild(entries);
+          list.appendChild(section);
+          var jump = el("a", "", item.date ? "’" + year.slice(2) : year);
+          jump.href = "#" + section.id;
+          if (item.date) jump.setAttribute("aria-label", year + " 年");
+          years.appendChild(jump);
+        }
+        if (item.era) entries.appendChild(el("li", "tl-era", item.era + " 時期"));
+        entries.appendChild(buildEntry(item));
+      });
+      markYear();
+    }
+
+    // 年份列標出目前看到的年份。
+    function markYear() {
+      var line = years.getBoundingClientRect().height < 100 ? 120 : window.innerHeight / 3;
+      var sections = list.children;
+      var now = 0;
+      for (var i = 0; i < sections.length; i++) {
+        if (sections[i].getBoundingClientRect().top <= line) now = i;
+      }
+      for (var j = 0; j < years.children.length; j++) {
+        var link = years.children[j];
+        if (j !== now) link.removeAttribute("aria-current");
+        else if (!link.hasAttribute("aria-current")) {
+          link.setAttribute("aria-current", "true");
+          // 手機上年份列可以左右滑，把目前年份帶進畫面。
+          years.scrollLeft = link.offsetLeft - years.clientWidth / 2 + link.offsetWidth / 2;
+        }
+      }
+    }
+
+    var sourceLine = document.getElementById("timeline-source");
+    (timeline.sources || []).filter(function (s) {
+      return s && s.label && isSafeLink(s.url);
+    }).forEach(function (s, index) {
+      sourceLine.appendChild(document.createTextNode((index ? "，" : "") + (s.text || "") + " "));
+      var a = el("a", "", s.label);
+      a.href = s.url;
+      a.target = "_blank";
+      a.rel = "noopener";
+      sourceLine.appendChild(a);
+    });
+
+    document.getElementById("timeline").hidden = false;
+    draw(0);
+    window.addEventListener("scroll", markYear, { passive: true });
+    var target = location.hash && document.getElementById(location.hash.slice(1));
+    if (target) target.scrollIntoView();
   }
 
   function renderMore(more) {

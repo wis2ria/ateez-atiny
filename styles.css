@@ -41,7 +41,7 @@ a { color: inherit; }
 /* 開場：像開演前的場館，只有一束光 */
 .hero {
   position: relative;
-  padding: 96px var(--gutter) 72px;
+  padding: 96px var(--gutter) 56px;
   text-align: center;
   overflow: hidden;
   background:
@@ -438,6 +438,50 @@ h2 {
   text-decoration: none;
 }
 
+.hero-button[hidden] { display: none; }
+@media (max-width: 480px) {
+  .hero-button { padding: 10px 14px; letter-spacing: 0; }
+}
+
+.next-event { align-items: center; gap: 10px; font-size: 14px; }
+.next-label {
+  flex: none;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 12px;
+  font-weight: 700;
+}
+.next-date { flex: none; color: var(--accent); font-weight: 700; }
+.next-wrap { position: relative; }
+.next-tip {
+  display: none;
+  position: absolute;
+  top: calc(100% + 16px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 7px 16px 7px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg-raised);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.next-line { display: none; flex-wrap: wrap; margin-bottom: 16px; }
+@media (hover: hover) {
+  #schedule-link:hover + .next-tip:not([hidden]),
+  #schedule-link:focus-visible + .next-tip:not([hidden]) { display: flex; }
+}
+@media (hover: none) {
+  .next-line:not([hidden]) { display: flex; }
+}
+
+#schedule { scroll-margin-top: 24px; }
+@media (prefers-reduced-motion: no-preference) {
+  html:has(#schedule-link) { scroll-behavior: smooth; }
+}
+
 .hero-button:hover,
 .hero-button:focus-visible {
   background: var(--accent);
@@ -487,7 +531,8 @@ h2 {
 
 .tmi-chip:hover { color: var(--text); border-color: var(--text-dim); }
 
-.tmi-chip[aria-pressed="true"] {
+.tmi-chip[aria-pressed="true"],
+.tmi-chip[aria-current="page"] {
   background: var(--accent);
   border-color: var(--accent);
   color: var(--accent-ink);
@@ -672,7 +717,7 @@ h2 {
 .site-footer p + p { margin-top: 6px; }
 
 @media (min-width: 820px) {
-  .hero { padding: 140px var(--gutter) 104px; }
+  .hero { padding: 140px var(--gutter) 64px; }
   .section-head { margin: 40px 0 48px; }
   .video-list { gap: 72px; }
   .video-item {
@@ -690,7 +735,7 @@ h2 {
 }
 
 /* 成員簡介 */
-.members { margin: 40px 0 72px; }
+.members { margin: 0 0 72px; }
 .member-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .member-grid[hidden] { display: none; }
 
@@ -719,10 +764,22 @@ h2 {
 .members-source a { color: var(--accent); }
 .members-source a::after { content: " ↗"; }
 
-.member-detail { scroll-margin-top: 20px; }
-.member-back { color: var(--text-dim); font-size: 15px; text-decoration: none; }
-.member-back:hover { color: var(--accent); }
-.member-head { display: flex; align-items: center; gap: 18px; margin-top: 24px; }
+.member-switch {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  scroll-margin-top: 20px;
+}
+
+.member-switch[hidden] { display: none; }
+.member-switch .tmi-chip { text-decoration: none; }
+
+@media (max-width: 560px) {
+  .member-switch { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .member-switch .tmi-chip { text-align: center; padding: 8px 4px; }
+}
+.member-head { display: flex; align-items: center; gap: 18px; margin-top: 40px; }
 .member-head .member-emoji { font-size: 64px; }
 .member-detail-name { line-height: 1.3; }
 .member-detail-name:focus { outline: none; }
@@ -734,12 +791,178 @@ h2 {
 
 .member-block { margin-top: 48px; }
 .member-block-title { font-size: 20px; }
+.schedule-item[hidden] { display: none; }
+
+.past-toggle {
+  display: block;
+  width: 100%;
+  margin-top: 16px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.past-toggle:hover { border-color: var(--accent); }
+.past-toggle:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
 .member-empty { margin-top: 12px; color: var(--text-dim); }
 .member-more { display: inline-block; margin-top: 14px; font-size: 14px; color: var(--accent); text-decoration: none; }
 .member-more:hover { text-decoration: underline; }
 
 @media (min-width: 820px) {
+  .members-page .hero { padding-bottom: 48px; }
   .member-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+}
+
+/* ATEEZ 是誰 */
+.about { margin: 24px 0 72px; }
+.about[hidden] { display: none; }
+.about-text { display: grid; gap: 14px; margin-top: 18px; }
+.about-facts { margin: 24px 0 0; border-top: 1px solid var(--line); }
+.about-facts div { display: grid; grid-template-columns: 5em 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.about-facts dt { color: var(--accent); font-weight: 700; }
+.about-facts dd { margin: 0; }
+.about-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.about-tags a { padding: 6px 12px; color: var(--accent); text-decoration: none; }
+.about-tags a::after { content: "↗" / ""; }
+.about-tags a:hover { border-color: var(--accent); }
+.post-preview {
+  position: fixed;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #15202b;
+  color: var(--text-dim);
+  font-size: 13px;
+  pointer-events: none;
+}
+.post-preview[hidden] { display: none; }
+.post-preview.is-ready { border: 0; background: none; font-size: 0; }
+.post-preview iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 300px;
+  height: 600px;
+  border: 0;
+  opacity: 0;
+  transform-origin: 0 0;
+}
+.post-preview.is-ready iframe { opacity: 1; }
+.about-tags a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* 年表：左邊一條線，右側（手機在上方）年份跳轉 */
+.timeline { position: relative; max-width: 760px; margin: 0 auto 72px; }
+.tl-filters { justify-content: center; }
+.timeline > .tmi-count { margin-top: 14px; text-align: center; }
+
+.tl-years {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  gap: 4px;
+  margin: 16px calc(var(--gutter) * -1) 0;
+  padding: 8px var(--gutter);
+  overflow-x: auto;
+  scrollbar-width: none;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.tl-years::-webkit-scrollbar { display: none; }
+
+.tl-years a {
+  flex: none;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--text-dim);
+  text-align: center;
+  text-decoration: none;
+}
+
+.tl-years a:hover { color: var(--text); }
+.tl-years a[aria-current] { background: var(--accent); color: var(--accent-ink); }
+
+.tl-year { padding-top: 40px; scroll-margin-top: 48px; }
+
+.tl-year-title {
+  font-family: var(--font-display);
+  font-size: 40px;
+  line-height: 1.2;
+}
+
+.tl-items {
+  display: grid;
+  gap: 32px;
+  margin: 20px 0 0 7px;
+  padding: 4px 0 4px 26px;
+  border-left: 2px solid var(--line);
+}
+
+.tl-item { position: relative; min-width: 0; }
+
+.tl-item::before {
+  content: "";
+  position: absolute;
+  left: -32px;
+  top: 9px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--text-dim);
+  box-shadow: 0 0 0 4px var(--bg);
+}
+
+.tl-item.star::before { left: -34px; top: 7px; width: 14px; height: 14px; background: var(--accent); }
+
+.tl-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.tl-date { font-family: var(--font-display); font-size: 17px; font-weight: 700; color: var(--accent); }
+.tl-title { margin-top: 4px; font-size: 20px; line-height: 1.45; overflow-wrap: anywhere; }
+.tl-text { margin-top: 8px; }
+.tl-songs { margin-top: 6px; font-size: 15px; color: var(--text-dim); }
+.tl-player { max-width: 480px; margin-top: 14px; }
+.tl-player .play-icon { width: 52px; height: 52px; }
+.tl-player .player-title { font-size: 17px; }
+.tl-links { margin-top: 10px; font-size: 14px; }
+
+.tl-era {
+  justify-self: start;
+  padding: 4px 16px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+@media (min-width: 1000px) {
+  .tl-years {
+    position: fixed;
+    top: 50%;
+    right: 24px;
+    flex-direction: column;
+    margin: 0;
+    padding: 8px;
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    background: var(--bg-raised);
+    transform: translateY(-50%);
+  }
+  .tl-year { scroll-margin-top: 0; }
 }
 
 /* 入坑必看隱藏時，行程就是第一個區塊，不用再空一大段 */
