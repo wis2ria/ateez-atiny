@@ -409,11 +409,12 @@ h2 {
 .back-link:hover { text-decoration: underline; }
 
 .hero-nav {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
+  display: inline-flex;
   margin-top: 32px;
+  padding: 4px;
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  border-radius: 999px;
 }
 
 .coming-soon {
@@ -427,11 +428,10 @@ h2 {
 
 .hero-button {
   display: inline-block;
-  padding: 10px 22px;
-  border: 1px solid var(--accent);
+  padding: 10px 24px;
   border-radius: 999px;
-  color: var(--accent);
-  font-weight: 700;
+  color: var(--text-dim);
+  font-weight: 600;
   font-size: 15px;
   letter-spacing: 0.04em;
   text-decoration: none;
