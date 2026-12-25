@@ -78,7 +78,14 @@ content:
         type: object
         fields:
           - { name: lead, label: 標題下的一句話, type: string }
-          - { name: source, label: 資料來源說明（顯示在八張卡片下方）, type: string }
+          - name: sources
+            label: 資料來源（顯示在八張卡片下方）
+            type: object
+            list: true
+            fields:
+              - { name: text, label: 連結前的文字（例如 生日來自）, type: string }
+              - { name: label, label: 連結文字, type: string }
+              - { name: url, label: 網址, type: string }
           - name: items
             label: 成員
             type: object

@@ -426,7 +426,18 @@
   },
   "members": {
     "lead": "點一位成員，看他的個人行程和 TMI。",
-    "source": "生日來自 ATEEZ 日本官網，擔當參考 NamuWiki。",
+    "sources": [
+      {
+        "text": "生日來自",
+        "label": "ATEEZ 日本官網",
+        "url": "https://ateez-official.jp/profiles"
+      },
+      {
+        "text": "擔當參考",
+        "label": "NamuWiki",
+        "url": "https://namu.wiki/w/ATEEZ"
+      }
+    ],
     "items": [
       {
         "name": "弘中",

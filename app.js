@@ -632,7 +632,17 @@
       grid.appendChild(li);
     });
     setText("members-lead", section.lead);
-    setText("members-source", section.source);
+    var sourceLine = document.getElementById("members-source");
+    (section.sources || []).filter(function (s) {
+      return s && s.label && isSafeLink(s.url);
+    }).forEach(function (s, index) {
+      sourceLine.appendChild(document.createTextNode((index ? "，" : "") + (s.text || "") + " "));
+      var a = el("a", "", s.label);
+      a.href = s.url;
+      a.target = "_blank";
+      a.rel = "noopener";
+      sourceLine.appendChild(a);
+    });
 
     function block(title, content) {
       var box = el("section", "member-block");

@@ -716,6 +716,9 @@ h2 {
 .member-role { margin-top: 8px; font-size: 14px; color: var(--accent); line-height: 1.5; }
 .members-source { margin-top: 20px; font-size: 13px; color: var(--text-dim); }
 
+.members-source a { color: var(--accent); }
+.members-source a::after { content: " ↗"; }
+
 .member-detail { scroll-margin-top: 20px; }
 .member-back { color: var(--text-dim); font-size: 15px; text-decoration: none; }
 .member-back:hover { color: var(--accent); }
