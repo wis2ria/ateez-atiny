@@ -55,8 +55,8 @@
         "start": "2026-12-03",
         "until": "2026-12-03",
         "tba": false,
-        "short": "순풍 선우용여",
-        "title": "YouTube〈순풍 선우용여〉",
+        "short": "鮮于龍女頻道",
+        "title": "YouTube〈순풍 선우용여〉（鮮于龍女的頻道）",
         "members": [
           "弘中"
         ],
@@ -70,8 +70,8 @@
         "start": "2026-12-04",
         "until": "2026-12-04",
         "tba": false,
-        "short": "지켜츄",
-        "title": "YouTube〈지켜츄 Chuu Can Do It〉",
+        "short": "Chuu 頻道",
+        "title": "YouTube〈지켜츄 Chuu Can Do It〉（Chuu 的頻道）",
         "members": [
           "星化"
         ],
@@ -128,8 +128,8 @@
         "start": "2026-12-09",
         "until": "2026-12-09",
         "tba": false,
-        "short": "라디오스타",
-        "title": "MBC〈라디오스타〉（Radio Star）",
+        "short": "黃金漁場",
+        "title": "MBC〈라디오스타〉（黃金漁場 Radio Star）",
         "members": [
           "崔傘"
         ],
@@ -184,8 +184,8 @@
         "start": "2026-12-16",
         "until": "2026-12-16",
         "tba": false,
-        "short": "9트쫑",
-        "title": "YouTube〈9트쫑〉第 2 季",
+        "short": "友榮的 YT 節目",
+        "title": "YouTube〈9트쫑〉第 2 季（友榮主持的節目）",
         "members": [
           "崔傘",
           "友榮"
@@ -200,7 +200,7 @@
         "start": "2026-12-19",
         "until": "2026-12-19",
         "tba": false,
-        "short": "놀라운 토요일",
+        "short": "驚人的星期六",
         "title": "tvN〈놀라운 토요일〉（驚人的星期六）",
         "members": [
           "崔傘",
@@ -217,7 +217,7 @@
         "start": "2026-12-24",
         "until": "2026-12-24",
         "tba": false,
-        "short": "편스토랑",
+        "short": "便利餐廳",
         "title": "KBS2〈신상출시 편스토랑〉（新商品上市 便利餐廳）",
         "members": [
           "潤浩",
@@ -233,7 +233,7 @@
         "start": "2026-12-25",
         "until": "2026-12-25",
         "tba": false,
-        "short": "SBS 가요대전",
+        "short": "SBS 歌謠大戰",
         "title": "2026 SBS 가요대전（SBS 歌謠大戰）",
         "members": [],
         "place": "韓國一山 KINTEX",
@@ -246,7 +246,7 @@
         "start": "2026-12-31",
         "until": "2026-12-31",
         "tba": false,
-        "short": "MBC 가요대제전",
+        "short": "MBC 歌謠大祭典",
         "title": "2026 MBC 가요대제전 : 샤라웃（MBC 歌謠大祭典）",
         "members": [],
         "place": "",
