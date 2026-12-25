@@ -184,6 +184,37 @@
     return months.sort();
   }
 
+  // 行程列表的一列：首頁月曆和成員簡介共用。
+  function buildScheduleItem(event, today, highlighted) {
+    var item = el("li", "schedule-item");
+    if (highlighted) item.classList.add("hl");
+    var ended = event.until < today;
+    if (ended) item.classList.add("done");
+    var when = el("div");
+    when.appendChild(el("p", "schedule-when", event.when || event.start));
+    if (event.time) when.appendChild(el("p", "schedule-time", event.time));
+    if (ended) when.appendChild(el("p", "schedule-time", "已結束"));
+    item.appendChild(when);
+    var body = el("div");
+    var head = el("div", "schedule-head");
+    var tag = el("span", "tag");
+    tag.appendChild(icon(event.kind));
+    tag.appendChild(document.createTextNode(event.kind || "EVENT"));
+    head.appendChild(tag);
+    head.appendChild(el("h3", "schedule-title", event.title));
+    body.appendChild(head);
+    if (memberNames(event).length) {
+      body.appendChild(el("p", "schedule-place", "出演成員：" + memberNames(event).map(function (name) {
+        var mark = memberEmoji(name);
+        return mark ? mark + " " + name : name;
+      }).join("、")));
+    }
+    if (event.place) body.appendChild(el("p", "schedule-place", event.place));
+    if (event.note) body.appendChild(el("p", "schedule-note", event.note));
+    item.appendChild(body);
+    return item;
+  }
+
   function renderSchedule(schedule) {
     var events = (schedule.events || []).filter(isValidEvent);
     if (!events.length) return;
@@ -283,33 +314,7 @@
           : "這個月還沒有公布的行程。"));
       }
       mine.forEach(function (event) {
-        var item = el("li", "schedule-item");
-        if (selected && onDay(event, selected)) item.classList.add("hl");
-        var ended = event.until < today;
-        if (ended) item.classList.add("done");
-        var when = el("div");
-        when.appendChild(el("p", "schedule-when", event.when || event.start));
-        if (event.time) when.appendChild(el("p", "schedule-time", event.time));
-        if (ended) when.appendChild(el("p", "schedule-time", "已結束"));
-        item.appendChild(when);
-        var body = el("div");
-        var head = el("div", "schedule-head");
-        var tag = el("span", "tag");
-        tag.appendChild(icon(event.kind));
-        tag.appendChild(document.createTextNode(event.kind || "EVENT"));
-        head.appendChild(tag);
-        head.appendChild(el("h3", "schedule-title", event.title));
-        body.appendChild(head);
-        if (memberNames(event).length) {
-          body.appendChild(el("p", "schedule-place", "出演成員：" + memberNames(event).map(function (name) {
-            var mark = memberEmoji(name);
-            return mark ? mark + " " + name : name;
-          }).join("、")));
-        }
-        if (event.place) body.appendChild(el("p", "schedule-place", event.place));
-        if (event.note) body.appendChild(el("p", "schedule-note", event.note));
-        item.appendChild(body);
-        list.appendChild(item);
+        list.appendChild(buildScheduleItem(event, today, selected && onDay(event, selected)));
       });
     }
 
@@ -334,6 +339,8 @@
 
     draw();
     document.getElementById("schedule").hidden = false;
+    // 從成員簡介連過來時，區塊是資料讀完才出現的，要自己捲過去。
+    if (location.hash === "#schedule") document.getElementById("schedule").scrollIntoView();
   }
 
   function isFeatured(entry) {
@@ -456,6 +463,7 @@
     if (has("must-watch")) renderMustWatch(mustWatch);
     if (has("schedule")) renderSchedule(data.schedule || {});
     if (has("tmi")) renderTmi(tmi);
+    if (has("members")) renderMembers(data);
     if (has("more")) renderMore(more);
   }
 
@@ -583,6 +591,143 @@
 
     draw();
     document.getElementById("tmi").hidden = false;
+  }
+
+  // ---- 成員簡介 ----
+  // 列表和單一成員共用 members.html，用網址的 # 切換（例如 members.html#hongjoong），
+  // 這樣上一頁按鈕和分享連結都能用。
+  function renderMembers(data) {
+    var section = data.members || {};
+    var profiles = (section.items || []).map(function (profile) {
+      return { mark: findMember(profile && profile.name), profile: profile };
+    }).filter(function (p) { return p.mark; });
+    if (!profiles.length) return;
+
+    var today = todayInTaipei();
+    var events = ((data.schedule || {}).events || []).filter(isValidEvent);
+    var tmiItems = ((data.tmi || {}).items || []).filter(function (entry) {
+      return entry && typeof entry.title === "string" && isFeatured(entry);
+    });
+    var grid = document.getElementById("member-grid");
+    var detail = document.getElementById("member-detail");
+    var baseTitle = document.title;
+
+    function slug(p) { return p.mark[2].toLowerCase(); }
+
+    function names(p) {
+      return [p.mark[2], p.profile.korean].filter(Boolean).join("・");
+    }
+
+    profiles.forEach(function (p) {
+      var li = el("li");
+      var card = el("a", "member-card");
+      card.href = "#" + slug(p);
+      var emoji = el("span", "member-emoji", p.mark[1]);
+      emoji.setAttribute("aria-hidden", "true");
+      card.appendChild(emoji);
+      card.appendChild(el("span", "member-name", p.mark[0]));
+      card.appendChild(el("span", "member-alias", names(p)));
+      if (p.profile.role) card.appendChild(el("span", "member-role", p.profile.role));
+      li.appendChild(card);
+      grid.appendChild(li);
+    });
+    setText("members-lead", section.lead);
+    setText("members-source", section.source);
+
+    function block(title, content) {
+      var box = el("section", "member-block");
+      box.appendChild(el("h3", "member-block-title", title));
+      box.appendChild(content);
+      detail.appendChild(box);
+    }
+
+    // 只列個人行程（有標成員的）：還沒結束的在前、由近到遠；結束的在後、新的在前。
+    function ownEvents(name) {
+      var own = events.filter(function (event) { return memberNames(event).indexOf(name) >= 0; });
+      var coming = own.filter(function (event) { return event.until >= today; });
+      var past = own.filter(function (event) { return event.until < today; });
+      coming.sort(function (a, b) { return a.start.localeCompare(b.start); });
+      past.sort(function (a, b) { return b.start.localeCompare(a.start); });
+      return coming.concat(past);
+    }
+
+    function drawDetail(p) {
+      var name = p.mark[0];
+      detail.replaceChildren();
+
+      var back = el("a", "member-back", "← 八位成員");
+      back.href = "#";
+      detail.appendChild(back);
+
+      var head = el("div", "member-head");
+      var emoji = el("span", "member-emoji", p.mark[1]);
+      emoji.setAttribute("aria-hidden", "true");
+      head.appendChild(emoji);
+      var headText = el("div");
+      var title = el("h2", "member-detail-name", name);
+      title.tabIndex = -1;
+      headText.appendChild(title);
+      headText.appendChild(el("p", "member-alias", names(p)));
+      head.appendChild(headText);
+      detail.appendChild(head);
+
+      var facts = el("dl", "member-facts");
+      [
+        ["生日", ISO_DATE.test(p.profile.birthday || "") ? p.profile.birthday.replace(/-/g, ".") : ""],
+        ["擔當", p.profile.role]
+      ].forEach(function (fact) {
+        if (!fact[1]) return;
+        var row = el("div");
+        row.appendChild(el("dt", "", fact[0]));
+        row.appendChild(el("dd", "", fact[1]));
+        facts.appendChild(row);
+      });
+      detail.appendChild(facts);
+      if (p.profile.intro) detail.appendChild(el("p", "member-intro", p.profile.intro));
+
+      var own = ownEvents(name);
+      if (own.length) {
+        var list = el("ol", "schedule-list");
+        own.forEach(function (event) { list.appendChild(buildScheduleItem(event, today, false)); });
+        block("個人行程", list);
+      } else {
+        block("個人行程", el("p", "member-empty", "目前沒有個人行程。"));
+      }
+      var more = el("a", "member-more", "團體行程看首頁月曆 →");
+      more.href = "./#schedule";
+      detail.lastChild.appendChild(more);
+
+      var related = tmiItems.filter(function (entry) { return tmiMembers(entry).indexOf(name) >= 0; });
+      related.sort(function (a, b) { return (b.date || "").localeCompare(a.date || ""); });
+      if (related.length) {
+        var entries = el("ul", "tmi-entries");
+        related.forEach(function (entry) { entries.appendChild(buildTmi(entry)); });
+        block("TMI", entries);
+      } else {
+        block("TMI", el("p", "member-empty", "還沒有 TMI。"));
+      }
+      return title;
+    }
+
+    function show(moveFocus) {
+      var key = location.hash.slice(1).toLowerCase();
+      var picked = profiles.filter(function (p) { return slug(p) === key; })[0];
+      grid.hidden = !!picked;
+      document.getElementById("members-source").hidden = !!picked;
+      detail.hidden = !picked;
+      document.title = picked ? picked.mark[0] + "｜" + baseTitle : baseTitle;
+      if (picked) {
+        var title = drawDetail(picked);
+        if (moveFocus) title.focus({ preventScroll: true });
+        detail.scrollIntoView({ block: "start" });
+      } else if (moveFocus) {
+        window.scrollTo(0, 0);
+      }
+    }
+
+    window.addEventListener("hashchange", function () { show(true); });
+    document.getElementById("members").hidden = false;
+    show(false);
   }
 
   function renderMore(more) {
