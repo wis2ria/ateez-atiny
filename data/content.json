@@ -5,6 +5,10 @@
     "unofficialNotice": "這是非官方的粉絲網站，與 ATEEZ 及其所屬公司無關。",
     "footerNotice": "本網站為粉絲自發彙整，純屬分享用途，並不擁有任何影片的版權。版權皆歸屬於影片中可見的權利人。"
   },
+  "about": {
+    "heading": "ATEEZ 是誰",
+    "text": "ATEEZ 是 2018 年出道的韓國八人男團，唸法接近中文的欸梯子。\n團名來自「A TEEnager Z」，意思是年輕人的一切，從 A 到 Z。\n他們從出道曲〈Pirate King〉開始，就以海盜為概念，一路航行到現在。\n粉絲叫做 ATINY，由 ATEEZ 和 destiny（命運）組成。\n官方應援手燈叫做 LIGHTINY，名字結合 light（光）和 destiny（命運）。2020 年推出第一版，2022 年推出第二版，最新的第三版在 2026 年 6 月推出，透明圓頂裡有一個沙漏。"
+  },
   "mustWatch": {
     "hidden": true,
     "heading": "入坑必看",
@@ -510,6 +514,405 @@
         "birthday": "2000-10-12",
         "role": "主唱、忙內",
         "intro": ""
+      }
+    ]
+  },
+  "timeline": {
+    "lead": "從練習生到現在，一路航行的紀錄。",
+    "sources": [
+      {
+        "text": "專輯發行日來自",
+        "label": "ATEEZ 日本官網",
+        "url": "https://ateez-official.jp/discography"
+      },
+      {
+        "text": "代表歌曲、Billboard 名次來自",
+        "label": "維基百科",
+        "url": "https://en.wikipedia.org/wiki/Ateez_discography"
+      }
+    ],
+    "items": [
+      {
+        "date": "",
+        "kind": "故事",
+        "title": "一封信",
+        "star": true,
+        "text": "弘中 17 歲時，把自己做的音樂和一封信寄給 KQ。大約一年後，他成為公司的第一位練習生，有半年的時間，公司裡只有他一個練習生。\n製作人 Eden 要他背 200 個作曲術語，本來以為他會放棄，結果他一個晚上就背完了。",
+        "links": [
+          {
+            "label": "Dispatch",
+            "url": "https://www.dispatch.co.kr/2351175"
+          },
+          {
+            "label": "Dazed",
+            "url": "https://www.dazeddigital.com/music/article/44112/1/ateez-k-pop-band-english-language-interview"
+          }
+        ]
+      },
+      {
+        "date": "",
+        "kind": "故事",
+        "title": "國三就認識的兩個人",
+        "star": true,
+        "text": "潤浩和旼琦國三時在舞蹈教室認識。後來旼琦離開原本的公司，是潤浩主動聯絡他，兩個人又在 KQ 一起練習。",
+        "links": [
+          {
+            "label": "THE FIRST TIMES",
+            "url": "https://www.thefirsttimes.jp/?p=517855"
+          },
+          {
+            "label": "體育京鄉",
+            "url": "https://sports.khan.co.kr/article/202611151550003/"
+          }
+        ]
+      },
+      {
+        "date": "",
+        "kind": "故事",
+        "title": "八支手機",
+        "star": true,
+        "text": "公司說好要決定出道名單，卻一延再延，拖了大約五個月。於是八個人隔天都沒去公司，全部到旼琦家集合。\n他們把八支手機排在一起，看著公司照進公司的順序一支一支打來，約好誰都不接。只要有一個人接了，其他人可能就會被淘汰。星化當時才進公司六個月，也被旼琦一句「要走還是不走」拉了進來。\n他們在旼琦家住了大約一週。回去後，一個月內考了大約五次評鑑，公司以為他們做不到，他們卻幾乎熬夜把舞台全部準備好。公司這才明白，這八個人無論如何都會站上舞台。",
+        "youtubeId": "07AiHOqgpj0",
+        "links": [
+          {
+            "label": "《認識的哥哥》官方片段（2026.11.14 播出）",
+            "url": "https://www.youtube.com/watch?v=07AiHOqgpj0"
+          }
+        ]
+      },
+      {
+        "date": "2018-05-18",
+        "kind": "影片",
+        "title": "以練習生團名 KQ Fellaz 公開第一支舞蹈影片",
+        "star": true,
+        "youtubeId": "5A9EMLrURS8"
+      },
+      {
+        "date": "2018-05-22",
+        "kind": "節目",
+        "title": "《KQ Fellaz 美國研修記》開播",
+        "star": true,
+        "text": "記錄他們到洛杉磯學舞的日子，7 月 2 日播出最終回。",
+        "youtubeId": "O6Ze4N_043o"
+      },
+      {
+        "date": "2018-07-03",
+        "kind": "大事",
+        "title": "正式公布團名 ATEEZ",
+        "star": true,
+        "links": [
+          {
+            "label": "韓國日報",
+            "url": "https://www.hankookilbo.com/news/article/201807031592766539"
+          }
+        ]
+      },
+      {
+        "date": "2018-07-20",
+        "kind": "節目",
+        "title": "出道團綜《作戰名 ATEEZ》開播",
+        "star": true,
+        "text": "在 Mnet 播出，9 月 7 日播出第 8 集最終回。",
+        "youtubeId": "oafNVjiDYMI"
+      },
+      {
+        "date": "2018-07-20",
+        "kind": "影片",
+        "title": "公開翻跳前輩 EXO 的〈Growl〉舞蹈影片",
+        "star": true,
+        "youtubeId": "jCs5fRozjms"
+      },
+      {
+        "date": "2018-10-24",
+        "kind": "韓國專輯",
+        "title": "TREASURE EP.1 : All To Zero",
+        "star": true,
+        "era": "TREASURE",
+        "text": "以這張迷你專輯正式出道。",
+        "songs": "Pirate King、Treasure",
+        "youtubeId": "RqJ1rH9M5G0"
+      },
+      {
+        "date": "2019-01-15",
+        "kind": "韓國專輯",
+        "title": "TREASURE EP.2 : Zero To One",
+        "star": false,
+        "songs": "Say My Name"
+      },
+      {
+        "date": "2019-06-10",
+        "kind": "韓國專輯",
+        "title": "TREASURE EP.3 : One To All",
+        "star": false,
+        "songs": "WAVE、ILLUSION"
+      },
+      {
+        "date": "2019-06-20",
+        "kind": "獎項",
+        "title": "〈WAVE〉拿下第一個音樂節目冠軍",
+        "star": true,
+        "text": "在《M Countdown》拿下。",
+        "links": [
+          {
+            "label": "Soompi",
+            "url": "https://www.soompi.com/article/1333529wpp"
+          }
+        ]
+      },
+      {
+        "date": "2019-10-08",
+        "kind": "韓國專輯",
+        "title": "TREASURE EP.FIN : All To Action",
+        "star": true,
+        "text": "第一張正規專輯。",
+        "songs": "WONDERLAND"
+      },
+      {
+        "date": "2019-12-04",
+        "kind": "日本專輯",
+        "title": "TREASURE EP.EXTRA : Shift The Map",
+        "star": false
+      },
+      {
+        "date": "2020-01-06",
+        "kind": "韓國專輯",
+        "title": "TREASURE EPILOGUE : Action To Answer",
+        "star": false,
+        "songs": "Answer"
+      },
+      {
+        "date": "2020-02-12",
+        "kind": "日本專輯",
+        "title": "TREASURE EP.Map To Answer",
+        "star": false
+      },
+      {
+        "date": "2020-07-29",
+        "kind": "韓國專輯",
+        "title": "ZERO : FEVER Part.1",
+        "star": true,
+        "era": "ZERO : FEVER",
+        "text": "新系列開始。",
+        "songs": "INCEPTION、THANXX"
+      },
+      {
+        "date": "2021-03-01",
+        "kind": "韓國專輯",
+        "title": "ZERO : FEVER Part.2",
+        "star": false,
+        "songs": "Fireworks (I'm The One)"
+      },
+      {
+        "date": "2021-03-24",
+        "kind": "日本專輯",
+        "title": "Into the A to Z",
+        "star": false
+      },
+      {
+        "date": "2021-04",
+        "kind": "節目",
+        "title": "參加的競演節目《Kingdom》開播",
+        "star": true,
+        "songs": "Symphony No.9 “From The Wonderland”",
+        "youtubeId": "-uDitNeFO-I"
+      },
+      {
+        "date": "2021-07-28",
+        "kind": "日本專輯",
+        "title": "Dreamers（單曲）",
+        "star": false
+      },
+      {
+        "date": "2021-08-16",
+        "kind": "韓國專輯",
+        "title": "Season Songs（和金鐘國合作）",
+        "star": false,
+        "songs": "Be My Lover"
+      },
+      {
+        "date": "2021-09-13",
+        "kind": "韓國專輯",
+        "title": "ZERO : FEVER Part.3",
+        "star": false,
+        "songs": "Deja Vu、Eternal Sunshine"
+      },
+      {
+        "date": "2021-12-10",
+        "kind": "韓國專輯",
+        "title": "ZERO : FEVER EPILOGUE",
+        "star": false,
+        "songs": "Turbulence、The Real"
+      },
+      {
+        "date": "2022-05-25",
+        "kind": "日本專輯",
+        "title": "BEYOND : ZERO",
+        "star": false
+      },
+      {
+        "date": "2022-07-29",
+        "kind": "韓國專輯",
+        "title": "THE WORLD EP.1 : MOVEMENT",
+        "star": true,
+        "era": "THE WORLD",
+        "text": "新系列開始，拿下美國告示牌專輯榜（Billboard 200）第 3 名。",
+        "songs": "Guerrilla"
+      },
+      {
+        "date": "2022-11-30",
+        "kind": "日本專輯",
+        "title": "THE WORLD EP.PARADIGM",
+        "star": false
+      },
+      {
+        "date": "2022-12-30",
+        "kind": "韓國專輯",
+        "title": "SPIN OFF : FROM THE WITNESS",
+        "star": false,
+        "songs": "HALAZIA"
+      },
+      {
+        "date": "2023-03-22",
+        "kind": "日本專輯",
+        "title": "Limitless（單曲）",
+        "star": false
+      },
+      {
+        "date": "2023-06-16",
+        "kind": "韓國專輯",
+        "title": "THE WORLD EP.2 : OUTLAW",
+        "star": true,
+        "text": "Billboard 200 第 2 名。",
+        "songs": "BOUNCY"
+      },
+      {
+        "date": "2023-12-01",
+        "kind": "韓國專輯",
+        "title": "THE WORLD EP.FIN : WILL",
+        "star": true,
+        "text": "第一次拿下 Billboard 200 冠軍。",
+        "songs": "Crazy Form"
+      },
+      {
+        "date": "2024-02-28",
+        "kind": "日本專輯",
+        "title": "NOT OKAY（單曲）",
+        "star": false
+      },
+      {
+        "date": "2024-04",
+        "kind": "舞台",
+        "title": "第一個登上美國 Coachella 音樂節的韓國男團",
+        "star": true,
+        "links": [
+          {
+            "label": "The Korea Herald",
+            "url": "https://www.koreaherald.com/article/10946331"
+          }
+        ]
+      },
+      {
+        "date": "2024-05-31",
+        "kind": "韓國專輯",
+        "title": "GOLDEN HOUR : Part.1",
+        "star": true,
+        "era": "GOLDEN HOUR",
+        "text": "新系列開始。",
+        "songs": "WORK"
+      },
+      {
+        "date": "2024-10-02",
+        "kind": "日本專輯",
+        "title": "Birthday（單曲）",
+        "star": false
+      },
+      {
+        "date": "2024-11-15",
+        "kind": "韓國專輯",
+        "title": "GOLDEN HOUR : Part.2",
+        "star": true,
+        "text": "第二次拿下 Billboard 200 冠軍。",
+        "songs": "Ice On My Teeth"
+      },
+      {
+        "date": "2025-06-13",
+        "kind": "韓國專輯",
+        "title": "GOLDEN HOUR : Part.3",
+        "star": false,
+        "songs": "Lemon Drop"
+      },
+      {
+        "date": "2025-07-10",
+        "kind": "大事",
+        "title": "公布八人全員續約七年",
+        "star": true,
+        "links": [
+          {
+            "label": "The Korea Times",
+            "url": "https://www.koreatimes.co.kr/entertainment/k-pop/20250710/all-ateez-members-renew-contracts-stay-with-kq-as-full-group"
+          }
+        ]
+      },
+      {
+        "date": "2025-07-11",
+        "kind": "韓國專輯",
+        "title": "GOLDEN HOUR : Part.3 ‘In Your Fantasy Edition’",
+        "star": false,
+        "songs": "In Your Fantasy"
+      },
+      {
+        "date": "2025-09-17",
+        "kind": "日本專輯",
+        "title": "Ashes to Light",
+        "star": false
+      },
+      {
+        "date": "2026-02-06",
+        "kind": "韓國專輯",
+        "title": "GOLDEN HOUR : Part.4",
+        "star": false,
+        "songs": "Adrenaline"
+      },
+      {
+        "date": "2026-06-26",
+        "kind": "韓國專輯",
+        "title": "GOLDEN HOUR : Part.5",
+        "star": true,
+        "text": "第三次拿下 Billboard 200 冠軍。",
+        "songs": "BAD"
+      },
+      {
+        "date": "2026-07-29",
+        "kind": "日本專輯",
+        "title": "BAD (Japanese Ver.)（單曲）",
+        "star": false
+      },
+      {
+        "date": "2026-11-13",
+        "kind": "韓國專輯",
+        "title": "GOLDEN HOUR : Part.6",
+        "star": true,
+        "text": "首週賣出超過 205 萬張，第四次拿下 Billboard 200 冠軍。",
+        "songs": "UP",
+        "youtubeId": "SGovymtCzvA",
+        "links": [
+          {
+            "label": "MK Sports",
+            "url": "https://www.mksports.co.kr/news/entertain/12215814"
+          }
+        ]
+      },
+      {
+        "date": "2027-02-10",
+        "kind": "日本專輯",
+        "title": "AIM FOR MORE（單曲）",
+        "star": false,
+        "links": [
+          {
+            "label": "Star News",
+            "url": "https://www.starnewskorea.com/en/music/2026/12/11/2026121108490177355"
+          }
+        ]
       }
     ]
   },

@@ -464,6 +464,8 @@
     if (has("schedule")) renderSchedule(data.schedule || {});
     if (has("tmi")) renderTmi(tmi);
     if (has("members")) renderMembers(data);
+    if (has("about")) renderAbout(data.about || {});
+    if (has("timeline")) renderTimeline(data.timeline || {});
     if (has("more")) renderMore(more);
   }
 
@@ -755,6 +757,160 @@
     window.addEventListener("hashchange", function () { show(true); });
     document.getElementById("members").hidden = false;
     show(false);
+  }
+
+  // 一行一段；空行略過。
+  function addParagraphs(box, text, className) {
+    String(text || "").split(/\n+/).forEach(function (line) {
+      if (line.trim()) box.appendChild(el("p", className, line.trim()));
+    });
+  }
+
+  function renderAbout(about) {
+    if (!about.heading || !about.text) return;
+    setText("about-heading", about.heading);
+    addParagraphs(document.getElementById("about-text"), about.text);
+    document.getElementById("about").hidden = false;
+  }
+
+  // ---- 年表（時間軸） ----
+  // 日期可以是 YYYY-MM-DD 或 YYYY-MM；沒填日期的歸在最前面的「出道前」。
+  var TIMELINE_DATE = /^\d{4}-\d{2}(-\d{2})?$/;
+  var ALBUM_KINDS = ["韓國專輯", "日本專輯"];
+
+  function renderTimeline(timeline) {
+    var items = (timeline.items || []).filter(function (item) {
+      return item && typeof item.title === "string" && item.title &&
+        (!item.date || TIMELINE_DATE.test(item.date));
+    });
+    if (!items.length) return;
+    // 沒日期的照資料檔順序放最前面，其他由舊到新。
+    items = items.map(function (item, n) { return { item: item, n: n }; }).sort(function (a, b) {
+      return (a.item.date || "").localeCompare(b.item.date || "") || a.n - b.n;
+    }).map(function (x) { return x.item; });
+
+    var today = todayInTaipei();
+    var list = document.getElementById("timeline-list");
+    var years = document.getElementById("timeline-years");
+    var count = document.getElementById("timeline-count");
+    setText("timeline-lead", timeline.lead);
+
+    var FILTERS = [
+      ["★ 大事記", function (item) { return item.star === true; }],
+      ["韓國專輯", function (item) { return item.kind === "韓國專輯"; }],
+      ["日本專輯", function (item) { return item.kind === "日本專輯"; }],
+      ["全部", function () { return true; }]
+    ];
+    var chips = FILTERS.map(function (filter, index) {
+      var chip = el("button", "tmi-chip", filter[0]);
+      chip.type = "button";
+      chip.addEventListener("click", function () { draw(index); });
+      document.getElementById("timeline-filters").appendChild(chip);
+      return chip;
+    });
+
+    function buildEntry(item) {
+      var entry = el("li", "tl-item" + (item.star ? " star" : ""));
+      var meta = el("p", "tl-meta");
+      if (item.date) {
+        var time = el("time", "tl-date", item.date.length > 7
+          ? item.date.slice(5).replace("-", ".")
+          : +item.date.slice(5, 7) + " 月");
+        time.dateTime = item.date;
+        meta.appendChild(time);
+      }
+      if (item.kind) meta.appendChild(el("span", "tag", item.kind));
+      if (item.date && item.date > today) meta.appendChild(el("span", "tag tag-task", "即將到來"));
+      entry.appendChild(meta);
+      var isAlbum = ALBUM_KINDS.indexOf(item.kind) >= 0;
+      entry.appendChild(el("h3", "tl-title", isAlbum ? "《" + item.title.replace(/（(.+)）$/, "》（$1）") + (/）$/.test(item.title) ? "" : "》") : item.title));
+      addParagraphs(entry, item.text, "tl-text");
+      if (item.songs) entry.appendChild(el("p", "tl-songs", "代表歌曲：" + item.songs));
+      if (YOUTUBE_ID.test(item.youtubeId || "")) {
+        var player = buildPlayer({ title: item.title, youtubeId: item.youtubeId });
+        player.classList.add("tl-player");
+        entry.appendChild(player);
+      }
+      var links = (item.links || []).filter(function (l) { return l && isSafeLink(l.url); });
+      if (links.length) {
+        var row = el("p", "tmi-links tl-links");
+        links.forEach(function (l) {
+          var a = el("a", "", l.label || l.url);
+          a.href = l.url;
+          a.target = "_blank";
+          a.rel = "noopener";
+          row.appendChild(a);
+        });
+        entry.appendChild(row);
+      }
+      return entry;
+    }
+
+    function draw(active) {
+      chips.forEach(function (chip, n) { chip.setAttribute("aria-pressed", n === active ? "true" : "false"); });
+      var shown = items.filter(FILTERS[active][1]);
+      count.textContent = "共 " + shown.length + " 件";
+      list.replaceChildren();
+      years.replaceChildren();
+      var current = null;
+      var entries;
+      shown.forEach(function (item) {
+        var year = item.date ? item.date.slice(0, 4) : "出道前";
+        if (year !== current) {
+          current = year;
+          var section = el("section", "tl-year");
+          section.id = item.date ? "y" + year : "before";
+          section.appendChild(el("h2", "tl-year-title", year));
+          entries = el("ol", "tl-items");
+          section.appendChild(entries);
+          list.appendChild(section);
+          var jump = el("a", "", item.date ? "’" + year.slice(2) : year);
+          jump.href = "#" + section.id;
+          if (item.date) jump.setAttribute("aria-label", year + " 年");
+          years.appendChild(jump);
+        }
+        if (item.era) entries.appendChild(el("li", "tl-era", item.era + " 時期"));
+        entries.appendChild(buildEntry(item));
+      });
+      markYear();
+    }
+
+    // 年份列標出目前看到的年份。
+    function markYear() {
+      var line = years.getBoundingClientRect().height < 100 ? 120 : window.innerHeight / 3;
+      var sections = list.children;
+      var now = 0;
+      for (var i = 0; i < sections.length; i++) {
+        if (sections[i].getBoundingClientRect().top <= line) now = i;
+      }
+      for (var j = 0; j < years.children.length; j++) {
+        var link = years.children[j];
+        if (j !== now) link.removeAttribute("aria-current");
+        else if (!link.hasAttribute("aria-current")) {
+          link.setAttribute("aria-current", "true");
+          // 手機上年份列可以左右滑，把目前年份帶進畫面。
+          years.scrollLeft = link.offsetLeft - years.clientWidth / 2 + link.offsetWidth / 2;
+        }
+      }
+    }
+
+    var sourceLine = document.getElementById("timeline-source");
+    (timeline.sources || []).filter(function (s) {
+      return s && s.label && isSafeLink(s.url);
+    }).forEach(function (s, index) {
+      sourceLine.appendChild(document.createTextNode((index ? "，" : "") + (s.text || "") + " "));
+      var a = el("a", "", s.label);
+      a.href = s.url;
+      a.target = "_blank";
+      a.rel = "noopener";
+      sourceLine.appendChild(a);
+    });
+
+    document.getElementById("timeline").hidden = false;
+    draw(0);
+    window.addEventListener("scroll", markYear, { passive: true });
+    var target = location.hash && document.getElementById(location.hash.slice(1));
+    if (target) target.scrollIntoView();
   }
 
   function renderMore(more) {

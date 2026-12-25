@@ -6,7 +6,7 @@
   <title>年表｜Sail with ATEEZ</title>
   <meta name="description" content="粉絲整理的 ATEEZ 精選年表。非官方網站。">
   <meta name="theme-color" content="#0b0d12">
-  <link rel="stylesheet" href="styles.css?v=2026-12-26a">
+  <link rel="stylesheet" href="styles.css?v=2026-12-26b">
 </head>
 <body data-title="年表">
   <div id="preview-banner" class="preview-banner" hidden>預覽版：尚未公開</div>
@@ -15,13 +15,19 @@
     <p class="hero-kicker"><a class="back-link" href="./">← <span id="site-name">Sail with ATEEZ</span></a></p>
     <h1 class="hero-title">年表</h1>
     <div class="hero-line" aria-hidden="true"></div>
+    <p class="hero-lead" id="timeline-lead"></p>
   </header>
 
   <main>
     <p id="load-error" class="load-error" hidden></p>
 
-    <!-- 內容還沒做：之後在這裡加上區塊，資料一樣放在 data/content.json。 -->
-    <p class="coming-soon">整理中，敬請期待。</p>
+    <section class="timeline" id="timeline" aria-label="年表" hidden>
+      <div id="timeline-filters" class="tmi-chips tl-filters" role="group" aria-label="篩選年表"></div>
+      <p id="timeline-count" class="tmi-count" aria-live="polite"></p>
+      <nav id="timeline-years" class="tl-years" aria-label="跳到年份"></nav>
+      <div id="timeline-list"></div>
+      <p id="timeline-source" class="members-source"></p>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -30,6 +36,6 @@
   </footer>
 
   <!-- 改了 app.js 或 styles.css 就更新 ?v= 後面的版本，訪客的瀏覽器才不會用到舊檔。 -->
-  <script src="app.js?v=2026-12-26a"></script>
+  <script src="app.js?v=2026-12-26b"></script>
 </body>
 </html>

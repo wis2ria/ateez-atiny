@@ -756,6 +756,116 @@ h2 {
   .member-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 }
 
+/* ATEEZ 是誰 */
+.about { margin: 24px 0 72px; }
+.about[hidden] { display: none; }
+.about-text { display: grid; gap: 14px; margin-top: 18px; max-width: 40em; }
+
+/* 年表：左邊一條線，右側（手機在上方）年份跳轉 */
+.timeline { position: relative; max-width: 760px; margin: 0 auto 72px; }
+.tl-filters { justify-content: center; }
+.timeline > .tmi-count { margin-top: 14px; text-align: center; }
+
+.tl-years {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  gap: 4px;
+  margin: 16px calc(var(--gutter) * -1) 0;
+  padding: 8px var(--gutter);
+  overflow-x: auto;
+  scrollbar-width: none;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.tl-years::-webkit-scrollbar { display: none; }
+
+.tl-years a {
+  flex: none;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--text-dim);
+  text-align: center;
+  text-decoration: none;
+}
+
+.tl-years a:hover { color: var(--text); }
+.tl-years a[aria-current] { background: var(--accent); color: var(--accent-ink); }
+
+.tl-year { padding-top: 40px; scroll-margin-top: 48px; }
+
+.tl-year-title {
+  font-family: var(--font-display);
+  font-size: 40px;
+  line-height: 1.2;
+}
+
+.tl-items {
+  display: grid;
+  gap: 32px;
+  margin: 20px 0 0 7px;
+  padding: 4px 0 4px 26px;
+  border-left: 2px solid var(--line);
+}
+
+.tl-item { position: relative; min-width: 0; }
+
+.tl-item::before {
+  content: "";
+  position: absolute;
+  left: -32px;
+  top: 9px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--text-dim);
+  box-shadow: 0 0 0 4px var(--bg);
+}
+
+.tl-item.star::before { left: -34px; top: 7px; width: 14px; height: 14px; background: var(--accent); }
+
+.tl-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.tl-date { font-family: var(--font-display); font-size: 17px; font-weight: 700; color: var(--accent); }
+.tl-title { margin-top: 4px; font-size: 20px; line-height: 1.45; overflow-wrap: anywhere; }
+.tl-text { margin-top: 8px; }
+.tl-songs { margin-top: 6px; font-size: 15px; color: var(--text-dim); }
+.tl-player { max-width: 480px; margin-top: 14px; }
+.tl-player .play-icon { width: 52px; height: 52px; }
+.tl-player .player-title { font-size: 17px; }
+.tl-links { margin-top: 10px; font-size: 14px; }
+
+.tl-era {
+  justify-self: start;
+  padding: 4px 16px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+@media (min-width: 1000px) {
+  .tl-years {
+    position: fixed;
+    top: 50%;
+    right: 24px;
+    flex-direction: column;
+    margin: 0;
+    padding: 8px;
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    background: var(--bg-raised);
+    transform: translateY(-50%);
+  }
+  .tl-year { scroll-margin-top: 0; }
+}
+
 /* 入坑必看隱藏時，行程就是第一個區塊，不用再空一大段 */
 .must-watch[hidden] + .schedule { margin-top: 0; }
 
