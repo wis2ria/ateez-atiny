@@ -800,10 +800,20 @@
       var row = el("div");
       row.appendChild(el("dt", "", fact.label));
       var value = el("dd", "", fact.text);
-      var tags = cleanList(fact.tags);
+      var tags = (fact.tags || []).filter(function (tag) { return tag && tag.text; });
       if (tags.length) {
         var list = el("ul", "about-tags");
-        tags.forEach(function (tag) { list.appendChild(el("li", "tag", tag)); });
+        tags.forEach(function (tag) {
+          var li = el("li");
+          var chip = el(isSafeLink(tag.url) ? "a" : "span", "tag", tag.text);
+          if (chip.tagName === "A") {
+            chip.href = tag.url;
+            chip.target = "_blank";
+            chip.rel = "noopener";
+          }
+          li.appendChild(chip);
+          list.appendChild(li);
+        });
         value.appendChild(list);
       }
       row.appendChild(value);

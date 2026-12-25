@@ -15,7 +15,7 @@
       },
       {
         "label": "團名",
-        "text": "來自「A TEEnager Z」，意思是年輕人的一切，從 A 到 Z"
+        "text": "來自「A TEEnager Z」，意思是青少年的一切，從 A 到 Z"
       },
       {
         "label": "粉絲名",
@@ -25,9 +25,18 @@
         "label": "應援手燈",
         "text": "LIGHTINY，名字結合 light（光）和 destiny（命運）",
         "tags": [
-          "第一版 2020",
-          "第二版 2022",
-          "第三版 2026"
+          {
+            "text": "第一版 2020",
+            "url": "https://x.com/ATEEZofficial/status/1219484821900025859"
+          },
+          {
+            "text": "第二版 2022",
+            "url": "https://x.com/ATEEZofficial/status/1574972241007104001"
+          },
+          {
+            "text": "第三版 2026",
+            "url": "https://x.com/ATEEZofficial/status/2049343573641060709"
+          }
         ]
       }
     ]

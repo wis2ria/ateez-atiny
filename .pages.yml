@@ -28,7 +28,13 @@ content:
             fields:
               - { name: label, label: 項目名稱（例如 團名）, type: string }
               - { name: text, label: 內容, type: string }
-              - { name: tags, label: 小標籤（一行一個，例如 第一版 2020，可留空）, type: string, list: true }
+              - name: tags
+                label: 小標籤（可留空）
+                type: object
+                list: true
+                fields:
+                  - { name: text, label: 文字（例如 第一版 2020）, type: string }
+                  - { name: url, label: 連結（https 開頭，可留空）, type: string }
       - name: mustWatch
         label: 入坑必看
         type: object
