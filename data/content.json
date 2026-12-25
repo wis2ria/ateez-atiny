@@ -7,7 +7,30 @@
   },
   "about": {
     "heading": "ATEEZ 是誰",
-    "text": "ATEEZ 是 2018 年出道的韓國八人男團，唸法接近中文的欸梯子。\n團名來自「A TEEnager Z」，意思是年輕人的一切，從 A 到 Z。\n他們從出道曲〈Pirate King〉開始，就以海盜為概念，一路航行到現在。\n粉絲叫做 ATINY，由 ATEEZ 和 destiny（命運）組成。\n官方應援手燈叫做 LIGHTINY，名字結合 light（光）和 destiny（命運）。2020 年推出第一版，2022 年推出第二版，最新的第三版在 2026 年 6 月推出，透明圓頂裡有一個沙漏。"
+    "text": "2018 年出道的韓國八人男團。從出道曲〈Pirate King〉開始，就以海盜為概念，一路航行到現在。",
+    "facts": [
+      {
+        "label": "唸法",
+        "text": "接近中文的欸梯子"
+      },
+      {
+        "label": "團名",
+        "text": "來自「A TEEnager Z」，意思是年輕人的一切，從 A 到 Z"
+      },
+      {
+        "label": "粉絲名",
+        "text": "ATINY，由 ATEEZ 和 destiny（命運）組成"
+      },
+      {
+        "label": "應援手燈",
+        "text": "LIGHTINY，名字結合 light（光）和 destiny（命運）",
+        "tags": [
+          "第一版 2020",
+          "第二版 2022",
+          "第三版 2026"
+        ]
+      }
+    ]
   },
   "mustWatch": {
     "hidden": true,

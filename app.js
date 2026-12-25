@@ -794,6 +794,22 @@
     if (!about.heading || !about.text) return;
     setText("about-heading", about.heading);
     addParagraphs(document.getElementById("about-text"), about.text);
+    var facts = el("dl", "about-facts");
+    (about.facts || []).forEach(function (fact) {
+      if (!fact || !fact.label || !fact.text) return;
+      var row = el("div");
+      row.appendChild(el("dt", "", fact.label));
+      var value = el("dd", "", fact.text);
+      var tags = cleanList(fact.tags);
+      if (tags.length) {
+        var list = el("ul", "about-tags");
+        tags.forEach(function (tag) { list.appendChild(el("li", "tag", tag)); });
+        value.appendChild(list);
+      }
+      row.appendChild(value);
+      facts.appendChild(row);
+    });
+    if (facts.children.length) document.getElementById("about").appendChild(facts);
     document.getElementById("about").hidden = false;
   }
 
