@@ -6,7 +6,7 @@
   <title>Sail with ATEEZ</title>
   <meta name="description" content="粉絲整理的 ATEEZ 入門：先看這幾支影片。非官方網站。">
   <meta name="theme-color" content="#0b0d12">
-  <link rel="stylesheet" href="styles.css?v=2026-12-26j">
+  <link rel="stylesheet" href="styles.css?v=2026-12-26k">
 </head>
 <body>
   <div id="preview-banner" class="preview-banner" hidden>預覽版：尚未公開</div>
@@ -18,7 +18,10 @@
     <nav class="hero-nav" aria-label="網站內容">
       <a class="hero-button" href="members.html">成員簡介</a>
       <a class="hero-button" href="timeline.html">年表</a>
-      <a class="hero-button" id="schedule-link" href="#schedule">近期行程</a>
+      <span class="next-wrap">
+        <a class="hero-button" id="schedule-link" href="#schedule">近期行程</a>
+        <span class="next-event next-tip" id="next-tip" role="tooltip" hidden></span>
+      </span>
       <a class="hero-button" href="tmi.html">TMI</a>
     </nav>
   </header>
@@ -44,6 +47,7 @@
         <h2 id="schedule-heading"></h2>
         <p id="schedule-lead"></p>
       </div>
+      <p class="next-event next-line" id="next-line" hidden></p>
       <div class="cal">
         <div class="cal-nav">
           <button type="button" id="cal-prev" aria-label="上個月">‹</button>
@@ -71,6 +75,6 @@
   </footer>
 
   <!-- 改了 app.js 或 styles.css 就更新 ?v= 後面的版本，訪客的瀏覽器才不會用到舊檔。 -->
-  <script src="app.js?v=2026-12-26j"></script>
+  <script src="app.js?v=2026-12-26k"></script>
 </body>
 </html>

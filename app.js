@@ -467,12 +467,33 @@
     if (has("about")) renderAbout(data.about || {});
     if (has("timeline")) renderTimeline(data.timeline || {});
     if (has("more")) renderMore(more);
-    if (has("schedule-link")) linkSchedule();
+    if (has("schedule-link")) linkSchedule(data.schedule || {});
+  }
+
+  // 最近的一場行程：電腦在滑鼠移到按鈕時提示，手機沒有滑鼠，改放在月曆上方（由 CSS 決定）。
+  function showNextEvent(schedule, link) {
+    var today = todayInTaipei();
+    var next = (schedule.events || []).filter(function (event) {
+      return isValidEvent(event) && !event.tba && event.until >= today;
+    }).sort(function (a, b) { return a.start.localeCompare(b.start); })[0];
+    if (!next) return;
+    // 巡演的短名只有城市，前面補「巡演」才看得懂。
+    var name = next.short ? (next.kind === "巡演" ? "巡演 " : "") + next.short : next.title;
+    ["next-tip", "next-line"].forEach(function (id) {
+      var box = document.getElementById(id);
+      box.appendChild(el("span", "next-label", next.start <= today ? "今天" : "下一個行程"));
+      box.appendChild(el("span", "next-date", next.when || next.start));
+      box.appendChild(el("span", "", name));
+      box.hidden = false;
+    });
+    link.setAttribute("aria-describedby", "next-tip");
   }
 
   // 沒有行程時區塊不會出現，按鈕也跟著收起來。
-  function linkSchedule() {
-    document.getElementById("schedule-link").hidden = document.getElementById("schedule").hidden;
+  function linkSchedule(schedule) {
+    var link = document.getElementById("schedule-link");
+    link.hidden = document.getElementById("schedule").hidden;
+    showNextEvent(schedule, link);
     // 內容是載入後才長出來的，直接開 index.html#schedule 時要在這裡補捲動。
     var target = location.hash && document.getElementById(location.hash.slice(1));
     if (target) target.scrollIntoView();
