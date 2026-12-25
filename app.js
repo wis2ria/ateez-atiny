@@ -790,6 +790,80 @@
     });
   }
 
+  // 滑鼠移到連結時，用 X 官方的嵌入頁預覽貼文；圖片由 X 載入，網站不存圖。
+  // 手機沒有滑鼠，直接點開貼文。預覽載入失敗時會自己收起來，連結不受影響。
+  var X_POST = /^https:\/\/(?:x|twitter)\.com\/\w+\/status\/(\d+)/;
+  var X_EMBED = "https://platform.twitter.com";
+  var PREVIEW_WIDTH = 300;
+
+  function addPostPreview(link, list, postUrl) {
+    var match = X_POST.exec(postUrl || "");
+    if (!match || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    var box, frame, height = 0, ready = false, active = false, failTimer;
+
+    function place() {
+      // 放在整排標籤的右邊，才不會蓋住其他版本；畫面不夠高就等比例縮小。
+      var scale = Math.min(1, (window.innerHeight - 24) / (height || 1));
+      var shown = height ? height * scale : 60;
+      var chips = list.getBoundingClientRect();
+      var right = list.lastElementChild.getBoundingClientRect().right;
+      frame.style.transform = "scale(" + scale + ")";
+      box.style.width = PREVIEW_WIDTH * scale + "px";
+      box.style.height = shown + "px";
+      box.style.left = Math.max(12, Math.min(right + 16, window.innerWidth - PREVIEW_WIDTH * scale - 12)) + "px";
+      box.style.top = Math.max(12, Math.min(chips.top - shown / 2, window.innerHeight - shown - 12)) + "px";
+    }
+
+    function load() {
+      if (box) return;
+      box = el("div", "post-preview", "載入預覽中…");
+      box.setAttribute("aria-hidden", "true");
+      box.hidden = true;
+      frame = document.createElement("iframe");
+      frame.tabIndex = -1;
+      frame.title = "貼文預覽";
+      frame.src = X_EMBED + "/embed/Tweet.html?dnt=true&theme=dark&lang=zh-tw&id=" + match[1];
+      box.appendChild(frame);
+      document.body.appendChild(box);
+      window.addEventListener("message", function (event) {
+        if (event.origin !== X_EMBED || event.source !== frame.contentWindow) return;
+        var message = event.data && event.data["twttr.embed"];
+        var params = (message && message.params && message.params[0]) || {};
+        if (message && message.method === "twttr.private.resize" && params.height > 0) {
+          height = params.height;
+          frame.style.height = height + "px";
+          ready = true;
+          box.classList.add("is-ready");
+          if (active) place();
+        }
+      });
+    }
+
+    function show() {
+      load();
+      active = true;
+      box.hidden = false;
+      place();
+      clearTimeout(failTimer);
+      failTimer = setTimeout(function () { if (!ready) hide(); }, 10000);
+    }
+
+    function hide() {
+      active = false;
+      clearTimeout(failTimer);
+      if (box) box.hidden = true;
+    }
+
+    // 滑鼠進到這一排就先載入，移到各版本時比較快出現。
+    list.addEventListener("mouseenter", load);
+    link.addEventListener("mouseenter", show);
+    link.addEventListener("mouseleave", hide);
+    link.addEventListener("focus", show);
+    link.addEventListener("blur", hide);
+    link.addEventListener("keydown", function (event) { if (event.key === "Escape") hide(); });
+    window.addEventListener("scroll", hide, { passive: true });
+  }
+
   function renderAbout(about) {
     if (!about.heading || !about.text) return;
     setText("about-heading", about.heading);
@@ -810,6 +884,7 @@
             chip.href = tag.url;
             chip.target = "_blank";
             chip.rel = "noopener";
+            addPostPreview(chip, list, tag.preview || tag.url);
           }
           li.appendChild(chip);
           list.appendChild(li);
