@@ -97,29 +97,40 @@
 };
 
   // 成員代表圖：用 ANITEEZ 角色的動物，以一般 emoji 表示（不是官方角色圖）。
+  // 網站上一律顯示中文名；英文名只是為了相容舊資料。
   var MEMBERS = [
-    ["Hongjoong", "\u{1F43F}\uFE0F"],
-    ["Seonghwa", "\u{1F430}"],
-    ["Yunho", "\u{1F436}"],
-    ["Yeosang", "\u{1F429}"],
-    ["San", "\u{1F431}"],
-    ["Mingi", "\u{1F425}"],
-    ["Wooyoung", "\u{1F408}\u200D\u2B1B"],
-    ["Jongho", "\u{1F43B}"]
+    ["弘中", "\u{1F43F}\uFE0F", "Hongjoong"],
+    ["星化", "\u{1F430}", "Seonghwa"],
+    ["潤浩", "\u{1F436}", "Yunho"],
+    ["呂尚", "\u{1F429}", "Yeosang"],
+    ["崔傘", "\u{1F431}", "San"],
+    ["旼琦", "\u{1F425}", "Mingi"],
+    ["友榮", "\u{1F408}\u200D\u2B1B", "Wooyoung"],
+    ["鍾浩", "\u{1F43B}", "Jongho"]
   ];
 
-  function memberEmoji(name) {
+  function findMember(name) {
     var key = String(name || "").trim().toLowerCase();
     for (var i = 0; i < MEMBERS.length; i++) {
-      if (MEMBERS[i][0].toLowerCase() === key) return MEMBERS[i][1];
+      if (MEMBERS[i][0] === key || MEMBERS[i][2].toLowerCase() === key) return MEMBERS[i];
     }
-    return "";
+    return null;
   }
 
+  function memberEmoji(name) {
+    var member = findMember(name);
+    return member ? member[1] : "";
+  }
+
+  // 出演成員可以是清單，也可以是用「、」隔開的一串字；英文名會換成中文名。
   function memberNames(event) {
-    if (!event.members) return [];
-    return String(event.members).split(/[、,，\/]/).map(function (n) { return n.trim(); })
-      .filter(function (n) { return n !== ""; });
+    var raw = event.members;
+    if (!raw) return [];
+    var list = Array.isArray(raw) ? raw : String(raw).split(/[、,，\/]/);
+    return list.map(function (n) {
+      var member = findMember(n);
+      return member ? member[0] : String(n).trim();
+    }).filter(function (n) { return n !== ""; });
   }
 
   var ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -289,7 +300,7 @@
         head.appendChild(tag);
         head.appendChild(el("h3", "schedule-title", event.title));
         body.appendChild(head);
-        if (event.members) {
+        if (memberNames(event).length) {
           body.appendChild(el("p", "schedule-place", "出演成員：" + memberNames(event).map(function (name) {
             var mark = memberEmoji(name);
             return mark ? mark + " " + name : name;
@@ -459,7 +470,7 @@
   }
 
   // TMI 的成員篩選用中文名，順序和圖示跟行程月曆的 MEMBERS 一致。
-  var TMI_MEMBERS = ["弘中", "星化", "潤浩", "呂尚", "崔傘", "旼琦", "友榮", "鍾浩"];
+  var TMI_MEMBERS = MEMBERS.map(function (m) { return m[0]; });
 
   function tmiMembers(entry) {
     return cleanList(entry.members).map(function (n) { return n.trim(); });
