@@ -467,20 +467,12 @@
     if (has("about")) renderAbout(data.about || {});
     if (has("timeline")) renderTimeline(data.timeline || {});
     if (has("more")) renderMore(more);
-    if (has("page-index")) renderPageIndex();
+    if (has("schedule-link")) linkSchedule();
   }
 
-  // 首頁索引：文字直接用各區塊的標題，隱藏的區塊不列。「ATEEZ 是誰」就在正下方，不用列。
-  function renderPageIndex() {
-    var nav = document.getElementById("page-index");
-    ["must-watch", "schedule", "more"].forEach(function (id) {
-      var heading = document.getElementById(id + "-heading").textContent;
-      if (document.getElementById(id).hidden || !heading) return;
-      var a = el("a", "", heading);
-      a.href = "#" + id;
-      nav.appendChild(a);
-    });
-    nav.hidden = !nav.children.length;
+  // 沒有行程時區塊不會出現，按鈕也跟著收起來。
+  function linkSchedule() {
+    document.getElementById("schedule-link").hidden = document.getElementById("schedule").hidden;
     // 內容是載入後才長出來的，直接開 index.html#schedule 時要在這裡補捲動。
     var target = location.hash && document.getElementById(location.hash.slice(1));
     if (target) target.scrollIntoView();

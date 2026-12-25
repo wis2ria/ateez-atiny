@@ -41,7 +41,7 @@ a { color: inherit; }
 /* 開場：像開演前的場館，只有一束光 */
 .hero {
   position: relative;
-  padding: 96px var(--gutter) 72px;
+  padding: 96px var(--gutter) 56px;
   text-align: center;
   overflow: hidden;
   background:
@@ -438,15 +438,14 @@ h2 {
   text-decoration: none;
 }
 
-.page-index { display: flex; justify-content: center; flex-wrap: wrap; gap: 0 20px; margin-top: 14px; }
-.page-index[hidden] { display: none; }
-.page-index a { padding: 8px 0; font-size: 14px; color: var(--text-dim); text-decoration: none; }
-.page-index a::after { content: " ↓" / ""; color: var(--accent); }
-.page-index a:hover { color: var(--accent); }
-.page-index a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-#must-watch, #schedule, #more { scroll-margin-top: 24px; }
+.hero-button[hidden] { display: none; }
+@media (max-width: 480px) {
+  .hero-button { padding: 10px 14px; letter-spacing: 0; }
+}
+
+#schedule { scroll-margin-top: 24px; }
 @media (prefers-reduced-motion: no-preference) {
-  html:has(.page-index) { scroll-behavior: smooth; }
+  html:has(#schedule-link) { scroll-behavior: smooth; }
 }
 
 .hero-button:hover,
@@ -684,7 +683,7 @@ h2 {
 .site-footer p + p { margin-top: 6px; }
 
 @media (min-width: 820px) {
-  .hero { padding: 140px var(--gutter) 104px; }
+  .hero { padding: 140px var(--gutter) 64px; }
   .section-head { margin: 40px 0 48px; }
   .video-list { gap: 72px; }
   .video-item {
