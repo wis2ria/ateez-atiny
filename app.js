@@ -329,6 +329,33 @@
     return !entry.tier || entry.tier === "精選";
   }
 
+  function cleanList(list) {
+    return (Array.isArray(list) ? list : []).filter(function (x) {
+      return typeof x === "string" && x.trim();
+    });
+  }
+
+  function seatRow(names) {
+    var row = el("div", "tmi-seat-row");
+    names.forEach(function (n) {
+      row.appendChild(el("span", "tmi-seat", n));
+    });
+    return row;
+  }
+
+  // 「原始出處」的圖示：直播訊號。
+  function liveIcon() {
+    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("class", "tmi-origin-icon");
+    svg.setAttribute("aria-label", "原始出處");
+    svg.setAttribute("role", "img");
+    svg.innerHTML =
+      '<circle cx="12" cy="12" r="2.2"/>' +
+      '<path d="M8.2 15.8a5.4 5.4 0 0 1 0-7.6M15.8 8.2a5.4 5.4 0 0 1 0 7.6M5.4 18.6a9.3 9.3 0 0 1 0-13.2M18.6 5.4a9.3 9.3 0 0 1 0 13.2"/>';
+    return svg;
+  }
+
   function buildTmi(entry) {
     var item = el("li", "tmi-item");
     item.appendChild(el("h3", "tmi-title", entry.title));
@@ -349,11 +376,31 @@
       item.appendChild(ul);
     }
 
+    var seating = entry.seating || {};
+    var top = cleanList(seating.top);
+    var bottom = cleanList(seating.bottom);
+    if (top.length || bottom.length) {
+      var seat = el("figure", "tmi-seating");
+      seat.appendChild(el("figcaption", "tmi-seating-label", "座位示意"));
+      seat.appendChild(seatRow(top));
+      seat.appendChild(el("div", "tmi-table", "桌子"));
+      seat.appendChild(seatRow(bottom));
+      item.appendChild(seat);
+    }
+
     var links = (entry.links || []).filter(function (l) {
       return l && isSafeLink(l.url);
     });
-    if (links.length) {
+    var origin = String(entry.origin || "").trim();
+    if (links.length || origin) {
       var row = el("p", "tmi-links");
+      if (origin) {
+        var o = el("span", "tmi-origin");
+        o.appendChild(liveIcon());
+        o.appendChild(document.createTextNode(origin));
+        o.title = "原始出處";
+        row.appendChild(o);
+      }
       links.forEach(function (l) {
         var a = el("a", "", l.label || l.url);
         a.href = l.url;

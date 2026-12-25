@@ -83,6 +83,13 @@ content:
               - { name: title, label: 標題, type: string }
               - { name: text, label: 內容, type: text }
               - { name: details, label: 細項（一行一項，可留空）, type: string, list: true }
+              - name: seating
+                label: 座位示意圖（可留空）
+                type: object
+                fields:
+                  - { name: top, label: 桌子上方坐的人（由左到右）, type: string, list: true }
+                  - { name: bottom, label: 桌子下方坐的人（由左到右）, type: string, list: true }
+              - { name: origin, label: 原始出處（例如 261203 ATEEZ 呂尚 TOKTOQ POP LIVE，顯示在連結左邊，可留空）, type: string }
               - name: links
                 label: 連結（地點、來源）
                 type: object

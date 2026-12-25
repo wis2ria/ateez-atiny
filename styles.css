@@ -511,6 +511,58 @@ h2 {
 }
 
 .tmi-links a { color: var(--accent); }
+
+.tmi-origin {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-dim);
+}
+
+.tmi-origin-icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.tmi-origin-icon circle { fill: currentColor; stroke: none; }
+
+.tmi-seating {
+  margin: 18px 0 0;
+  max-width: 420px;
+  display: grid;
+  gap: 8px;
+}
+
+.tmi-seating-label { font-size: 13px; color: var(--text-dim); }
+
+.tmi-seat-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.tmi-seat {
+  padding: 6px 4px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.tmi-table {
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--line);
+  text-align: center;
+  font-size: 13px;
+  letter-spacing: 0.3em;
+  color: var(--text-dim);
+}
 .tmi-links a::after { content: " ↗"; }
 
 .more {
