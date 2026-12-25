@@ -81,6 +81,12 @@ content:
             fields:
               - { name: date, label: 日期（例如 2026-12-03）, type: string }
               - { name: title, label: 標題, type: string }
+              - name: members
+                label: 相關成員（用來篩選）
+                type: select
+                options:
+                  multiple: true
+                  values: [弘中, 星化, 潤浩, 呂尚, 崔傘, 旼琦, 友榮, 鍾浩]
               - { name: text, label: 內容, type: text }
               - { name: details, label: 細項（一行一項，可留空）, type: string, list: true }
               - name: seating

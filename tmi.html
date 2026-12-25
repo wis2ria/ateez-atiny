@@ -6,7 +6,7 @@
   <title>TMI｜Sail with ATEEZ</title>
   <meta name="description" content="粉絲整理的 ATEEZ 小日常時間軸。非官方網站。">
   <meta name="theme-color" content="#0b0d12">
-  <link rel="stylesheet" href="styles.css?v=2026-12-25g">
+  <link rel="stylesheet" href="styles.css?v=2026-12-25h">
 </head>
 <body data-title="TMI">
   <div id="preview-banner" class="preview-banner" hidden>預覽版：尚未公開</div>
@@ -22,7 +22,14 @@
     <p id="load-error" class="load-error" hidden></p>
 
     <section class="tmi" id="tmi" aria-labelledby="tmi-heading" hidden>
+      <div class="tmi-tools">
+        <label class="tmi-search-label" for="tmi-search">搜尋 TMI</label>
+        <input id="tmi-search" class="tmi-search" type="search" placeholder="搜尋關鍵字，例如：珍奶、烤肉、金針菇" autocomplete="off">
+        <div id="tmi-members" class="tmi-chips" role="group" aria-label="依成員篩選"></div>
+        <p id="tmi-count" class="tmi-count" aria-live="polite"></p>
+      </div>
       <ol id="tmi-list" class="tmi-list"></ol>
+      <p id="tmi-empty" class="tmi-empty" hidden>找不到符合的 TMI，換個關鍵字或成員試試看。</p>
     </section>
   </main>
 
@@ -32,6 +39,6 @@
   </footer>
 
   <!-- 改了 app.js 或 styles.css 就更新 ?v= 後面的版本，訪客的瀏覽器才不會用到舊檔。 -->
-  <script src="app.js?v=2026-12-25g"></script>
+  <script src="app.js?v=2026-12-25h"></script>
 </body>
 </html>

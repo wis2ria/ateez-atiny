@@ -323,6 +323,7 @@ h2 {
   width: 1.1em;
   height: 1.1em;
   flex: none;
+  margin-top: 0.2em;
   fill: none;
   stroke: currentColor;
   stroke-width: 2;
@@ -443,6 +444,68 @@ h2 {
   color: var(--accent-ink);
 }
 
+.tmi-tools {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 40px;
+}
+
+.tmi-search-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.tmi-search {
+  width: 100%;
+  padding: 12px 18px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg-raised);
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+}
+
+.tmi-search::placeholder { color: var(--text-dim); }
+.tmi-search:focus { outline: none; border-color: var(--accent); }
+
+.tmi-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.tmi-chip {
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: none;
+  color: var(--text-dim);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.tmi-chip:hover { color: var(--text); border-color: var(--text-dim); }
+
+.tmi-chip[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+
+.tmi-count { font-size: 13px; color: var(--text-dim); }
+
+.tmi-empty {
+  padding: 32px 20px;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  text-align: center;
+  color: var(--text-dim);
+}
+
+.tmi-who { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 6px; font-size: 13px; color: var(--accent); }
+
 .tmi-list {
   display: grid;
   gap: 36px;
@@ -514,7 +577,7 @@ h2 {
 
 .tmi-origin {
   display: inline-flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 6px;
   color: var(--text-dim);
 }

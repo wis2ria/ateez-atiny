@@ -359,6 +359,15 @@
   function buildTmi(entry) {
     var item = el("li", "tmi-item");
     item.appendChild(el("h3", "tmi-title", entry.title));
+    var names = tmiMembers(entry);
+    if (names.length) {
+      var who = el("p", "tmi-who");
+      names.forEach(function (name) {
+        var mark = MEMBERS[TMI_MEMBERS.indexOf(name)];
+        who.appendChild(el("span", "tmi-who-name", (mark ? mark[1] + " " : "") + name));
+      });
+      item.appendChild(who);
+    }
     // 內文跟標題一樣（只差句號）就不重複顯示。
     var text = String(entry.text || "").trim();
     if (text && text.replace(/[。.]$/, "") !== entry.title.trim()) {
@@ -449,17 +458,80 @@
     });
   }
 
+  // TMI 的成員篩選用中文名，順序和圖示跟行程月曆的 MEMBERS 一致。
+  var TMI_MEMBERS = ["弘中", "星化", "潤浩", "呂尚", "崔傘", "旼琦", "友榮", "鍾浩"];
+
+  function tmiMembers(entry) {
+    return cleanList(entry.members).map(function (n) { return n.trim(); });
+  }
+
+  // 搜尋時比對的文字：標題、內容、細項、座位、出處、成員、連結文字。
+  function tmiSearchText(entry) {
+    var seating = entry.seating || {};
+    return [entry.title, entry.text, entry.origin, entry.date]
+      .concat(cleanList(entry.details), cleanList(seating.top), cleanList(seating.bottom), tmiMembers(entry))
+      .concat((entry.links || []).map(function (l) { return l && l.label; }))
+      .filter(Boolean)
+      .join(" ")
+      .toLowerCase();
+  }
+
   function renderTmi(tmi) {
-    // TMI 時間軸：同一天的排在一起，新的日期在上面，沒填日期的放最後。
-    // 同一天裡照資料檔的順序排。
     var tmiItems = (tmi.items || []).filter(function (entry) {
       return entry && typeof entry.title === "string" && isFeatured(entry);
     });
-    if (tmiItems.length) {
-      setText("tmi-lead", tmi.lead);
+    if (!tmiItems.length) return;
+    setText("tmi-lead", tmi.lead);
+    tmiItems.forEach(function (entry) {
+      entry._search = tmiSearchText(entry);
+    });
+
+    var state = { member: "", query: "" };
+    var tmiList = document.getElementById("tmi-list");
+    var empty = document.getElementById("tmi-empty");
+    var count = document.getElementById("tmi-count");
+
+    // 成員篩選按鈕：八位都列出來，還沒有 TMI 的成員點了會顯示找不到。
+    var filters = document.getElementById("tmi-members");
+    var used = TMI_MEMBERS;
+    var chips = [];
+    function addChip(value, label) {
+      var chip = el("button", "tmi-chip", label);
+      chip.type = "button";
+      chip.setAttribute("aria-pressed", value === state.member ? "true" : "false");
+      chip.addEventListener("click", function () {
+        state.member = value;
+        chips.forEach(function (c) {
+          c.button.setAttribute("aria-pressed", c.value === value ? "true" : "false");
+        });
+        draw();
+      });
+      chips.push({ value: value, button: chip });
+      filters.appendChild(chip);
+    }
+    addChip("", "全部");
+    used.forEach(function (name) {
+      var mark = MEMBERS[TMI_MEMBERS.indexOf(name)];
+      addChip(name, (mark ? mark[1] + " " : "") + name);
+    });
+
+    var search = document.getElementById("tmi-search");
+    search.addEventListener("input", function () {
+      state.query = search.value.trim().toLowerCase();
+      draw();
+    });
+
+    // 時間軸：同一天的排在一起，新的日期在上面，沒填日期的放最後；同一天裡照資料檔的順序。
+    function draw() {
+      var words = state.query.split(/\s+/).filter(Boolean);
+      var shown = tmiItems.filter(function (entry) {
+        if (state.member && tmiMembers(entry).indexOf(state.member) < 0) return false;
+        return words.every(function (w) { return entry._search.indexOf(w) >= 0; });
+      });
+
       var days = {};
       var order = [];
-      tmiItems.forEach(function (entry) {
+      shown.forEach(function (entry) {
         var key = entry.date || "";
         if (!days[key]) {
           days[key] = [];
@@ -472,7 +544,8 @@
         if (!b) return -1;
         return b.localeCompare(a);
       });
-      var tmiList = document.getElementById("tmi-list");
+
+      tmiList.replaceChildren();
       order.forEach(function (key) {
         var day = el("li", "tmi-day");
         var label;
@@ -490,8 +563,15 @@
         day.appendChild(entries);
         tmiList.appendChild(day);
       });
-      document.getElementById("tmi").hidden = false;
+
+      var filtered = state.member || words.length;
+      count.textContent = filtered ? "找到 " + shown.length + " 則" : "共 " + tmiItems.length + " 則";
+      empty.hidden = shown.length > 0;
+      tmiList.hidden = shown.length === 0;
     }
+
+    draw();
+    document.getElementById("tmi").hidden = false;
   }
 
   function renderMore(more) {
