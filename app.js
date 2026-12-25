@@ -665,14 +665,45 @@
       detail.appendChild(box);
     }
 
-    // 只列個人行程（有標成員的）：還沒結束的在前、由近到遠；結束的在後、新的在前。
+    // 只列個人行程（有標成員的），跟首頁近期行程一樣由早到晚。
     function ownEvents(name) {
-      var own = events.filter(function (event) { return memberNames(event).indexOf(name) >= 0; });
-      var coming = own.filter(function (event) { return event.until >= today; });
-      var past = own.filter(function (event) { return event.until < today; });
-      coming.sort(function (a, b) { return a.start.localeCompare(b.start); });
-      past.sort(function (a, b) { return b.start.localeCompare(a.start); });
-      return coming.concat(past);
+      return events.filter(function (event) {
+        return memberNames(event).indexOf(name) >= 0;
+      }).sort(function (a, b) { return a.start.localeCompare(b.start); });
+    }
+
+    // 已結束的先收起來，按按鈕才顯示。
+    function buildOwnSchedule(own) {
+      var box = el("div");
+      var list = el("ol", "schedule-list");
+      var past = [];
+      own.forEach(function (event) {
+        var item = buildScheduleItem(event, today, false);
+        if (event.until < today) {
+          item.hidden = true;
+          past.push(item);
+        }
+        list.appendChild(item);
+      });
+      if (past.length === own.length) {
+        list.appendChild(el("li", "schedule-empty", "目前沒有新的個人行程。"));
+      }
+      if (past.length) {
+        var open = false;
+        var label = "看已結束的行程（" + past.length + "）";
+        var toggle = el("button", "past-toggle", label);
+        toggle.type = "button";
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.addEventListener("click", function () {
+          open = !open;
+          past.forEach(function (item) { item.hidden = !open; });
+          toggle.textContent = open ? "收起已結束的行程" : label;
+          toggle.setAttribute("aria-expanded", String(open));
+        });
+        box.appendChild(toggle);
+      }
+      box.appendChild(list);
+      return box;
     }
 
     function drawDetail(p) {
@@ -706,14 +737,7 @@
       detail.appendChild(facts);
       if (p.profile.intro) detail.appendChild(el("p", "member-intro", p.profile.intro));
 
-      var own = ownEvents(name);
-      if (own.length) {
-        var list = el("ol", "schedule-list");
-        own.forEach(function (event) { list.appendChild(buildScheduleItem(event, today, false)); });
-        block("個人行程", list);
-      } else {
-        block("個人行程", el("p", "member-empty", "目前沒有個人行程。"));
-      }
+      block("個人行程", buildOwnSchedule(ownEvents(name)));
       var more = el("a", "member-more", "團體行程看首頁月曆 →");
       more.href = "./#schedule";
       detail.lastChild.appendChild(more);
