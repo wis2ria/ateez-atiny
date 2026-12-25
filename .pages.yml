@@ -60,7 +60,12 @@ content:
               - { name: tba, label: 日期未定（勾了就只出現在列表，不標在月曆格子上）, type: boolean }
               - { name: short, label: 月曆格子裡的短名稱, type: string }
               - { name: title, label: 完整名稱, type: string }
-              - { name: members, label: 出演成員（可留空）, type: string }
+              - name: members
+                label: 出演成員（可留空）
+                type: select
+                options:
+                  multiple: true
+                  values: [弘中, 星化, 潤浩, 呂尚, 崔傘, 旼琦, 友榮, 鍾浩]
               - { name: place, label: 地點（可留空）, type: string }
               - name: kind
                 label: 類型

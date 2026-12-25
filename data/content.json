@@ -55,9 +55,11 @@
         "start": "2026-12-03",
         "until": "2026-12-03",
         "tba": false,
-        "short": "순풍 선우용여",
-        "title": "YouTube〈순풍 선우용여〉",
-        "members": "Hongjoong",
+        "short": "鮮于龍女頻道",
+        "title": "YouTube〈순풍 선우용여〉（鮮于龍女的頻道）",
+        "members": [
+          "弘中"
+        ],
         "place": "",
         "kind": "YouTube",
         "note": ""
@@ -68,9 +70,11 @@
         "start": "2026-12-04",
         "until": "2026-12-04",
         "tba": false,
-        "short": "지켜츄",
-        "title": "YouTube〈지켜츄 Chuu Can Do It〉",
-        "members": "Seonghwa",
+        "short": "Chuu 頻道",
+        "title": "YouTube〈지켜츄 Chuu Can Do It〉（Chuu 的頻道）",
+        "members": [
+          "星化"
+        ],
         "place": "",
         "kind": "YouTube",
         "note": ""
@@ -83,7 +87,7 @@
         "tba": false,
         "short": "DOOMSDAY",
         "title": "ATEEZ × Marvel Rivals 合作單曲「DOOMSDAY」",
-        "members": "",
+        "members": [],
         "place": "",
         "kind": "發行",
         "note": "和遊戲《Marvel Rivals》合作的單曲。"
@@ -96,7 +100,7 @@
         "tba": false,
         "short": "AAA",
         "title": "2026 Asia Artist Awards in Kaohsiung（DAY 1）",
-        "members": "",
+        "members": [],
         "place": "台灣高雄",
         "kind": "舞台",
         "note": ""
@@ -109,7 +113,11 @@
         "tba": false,
         "short": "AAA",
         "title": "2026 Asia Artist Awards in Kaohsiung（DAY 2）",
-        "members": "Mingi、Seonghwa、Wooyoung",
+        "members": [
+          "旼琦",
+          "星化",
+          "友榮"
+        ],
         "place": "台灣高雄",
         "kind": "舞台",
         "note": ""
@@ -120,9 +128,11 @@
         "start": "2026-12-09",
         "until": "2026-12-09",
         "tba": false,
-        "short": "라디오스타",
-        "title": "MBC〈라디오스타〉（Radio Star）",
-        "members": "San",
+        "short": "黃金漁場",
+        "title": "MBC〈라디오스타〉（黃金漁場 Radio Star）",
+        "members": [
+          "崔傘"
+        ],
         "place": "",
         "kind": "電視",
         "note": ""
@@ -135,10 +145,12 @@
         "tba": false,
         "short": "Woo",
         "title": "QUAIMO《Woo (Feat. MINGI of ATEEZ)》",
-        "members": "Mingi",
+        "members": [
+          "旼琦"
+        ],
         "place": "",
         "kind": "發行",
-        "note": "QUAIMO 的單曲，MINGI 參與演唱。"
+        "note": "QUAIMO 的單曲，旼琦參與演唱。"
       },
       {
         "when": "12/12（六）",
@@ -148,7 +160,7 @@
         "tba": false,
         "short": "MBGF",
         "title": "2026 MUSIC BANK GLOBAL FESTIVAL IN JAPAN",
-        "members": "",
+        "members": [],
         "place": "日本東京 國立競技場",
         "kind": "舞台",
         "note": ""
@@ -161,7 +173,7 @@
         "tba": false,
         "short": "Spotify",
         "title": "Spotify Wrapped",
-        "members": "",
+        "members": [],
         "place": "",
         "kind": "EVENT",
         "note": "KQ 官網只寫了這個名稱，內容還沒公布。"
@@ -173,11 +185,14 @@
         "until": "2026-12-16",
         "tba": false,
         "short": "9트쫑",
-        "title": "YouTube〈9트쫑〉第 2 季",
-        "members": "San、Wooyoung",
+        "title": "YouTube〈9트쫑〉第 2 季（崔傘、友榮的聯合頻道）",
+        "members": [
+          "崔傘",
+          "友榮"
+        ],
         "place": "",
         "kind": "YouTube",
-        "note": "第 2 季第一集，這季由 Wooyoung 擔任主 MC。"
+        "note": "第 2 季第一集，這季由友榮擔任主 MC。"
       },
       {
         "when": "12/19（六）",
@@ -185,9 +200,13 @@
         "start": "2026-12-19",
         "until": "2026-12-19",
         "tba": false,
-        "short": "놀라운 토요일",
+        "short": "驚人的星期六",
         "title": "tvN〈놀라운 토요일〉（驚人的星期六）",
-        "members": "San、Seonghwa、Wooyoung",
+        "members": [
+          "崔傘",
+          "星化",
+          "友榮"
+        ],
         "place": "",
         "kind": "電視",
         "note": ""
@@ -198,25 +217,28 @@
         "start": "2026-12-24",
         "until": "2026-12-24",
         "tba": false,
-        "short": "편스토랑",
+        "short": "便利餐廳",
         "title": "KBS2〈신상출시 편스토랑〉（新商品上市 便利餐廳）",
-        "members": "Yunho、Yeosang",
+        "members": [
+          "潤浩",
+          "呂尚"
+        ],
         "place": "",
         "kind": "電視",
         "note": ""
       },
       {
         "when": "12/25（五）",
-        "time": "全天",
+        "time": "19:01",
         "start": "2026-12-25",
         "until": "2026-12-25",
         "tba": false,
-        "short": "SBS 가요대전",
+        "short": "SBS 歌謠大戰",
         "title": "2026 SBS 가요대전（SBS 歌謠大戰）",
-        "members": "",
+        "members": [],
         "place": "韓國一山 KINTEX",
         "kind": "舞台",
-        "note": "ATEEZ 在第二天出演，轉播時間還沒公布。Jongho 12/22 確診流感，KQ 12/24 公告他不出席這場，之後的行程會看恢復狀況調整。"
+        "note": "ATEEZ 在第二天出演。演出曲目：INTRO + Drip + BRIDGE + BAD。鍾浩 12/22 確診流感，KQ 12/24 公告他不出席這場，之後的行程會看恢復狀況調整。"
       },
       {
         "when": "12/31（四）",
@@ -224,9 +246,9 @@
         "start": "2026-12-31",
         "until": "2026-12-31",
         "tba": false,
-        "short": "MBC 가요대제전",
+        "short": "MBC 歌謠大祭典",
         "title": "2026 MBC 가요대제전 : 샤라웃（MBC 歌謠大祭典）",
-        "members": "",
+        "members": [],
         "place": "",
         "kind": "舞台",
         "note": "12/14 公布的 37 組出演陣容裡有 ATEEZ。"
@@ -239,7 +261,7 @@
         "tba": false,
         "short": "仁川",
         "title": "2027 ATEEZ WORLD TOUR [ZERO TO ALL] IN INCHEON",
-        "members": "",
+        "members": [],
         "place": "韓國仁川",
         "kind": "巡演",
         "note": "三場都已售完。"
@@ -252,7 +274,7 @@
         "tba": false,
         "short": "東京",
         "title": "2027 ATEEZ WORLD TOUR [ZERO TO ALL] IN JAPAN（東京）",
-        "members": "",
+        "members": [],
         "place": "日本東京 代代木競技場",
         "kind": "巡演",
         "note": ""
@@ -265,7 +287,7 @@
         "tba": false,
         "short": "AIM FOR MORE",
         "title": "ATEEZ JAPAN 6TH SINGLE「AIM FOR MORE」",
-        "members": "",
+        "members": [],
         "place": "",
         "kind": "發行",
         "note": ""
@@ -278,7 +300,7 @@
         "tba": false,
         "short": "神戶",
         "title": "2027 ATEEZ WORLD TOUR [ZERO TO ALL] IN JAPAN（神戶）",
-        "members": "",
+        "members": [],
         "place": "日本神戶 GLION ARENA KOBE",
         "kind": "巡演",
         "note": ""
@@ -291,7 +313,7 @@
         "tba": false,
         "short": "倫敦",
         "title": "2027 ATEEZ WORLD TOUR [ZERO TO ALL] IN EUROPE（倫敦）",
-        "members": "",
+        "members": [],
         "place": "英國倫敦 The O2",
         "kind": "巡演",
         "note": "4/1 是加場。"
@@ -304,7 +326,7 @@
         "tba": false,
         "short": "里昂",
         "title": "2027 ATEEZ WORLD TOUR [ZERO TO ALL] IN EUROPE（里昂）",
-        "members": "",
+        "members": [],
         "place": "法國里昂 LDLC Arena",
         "kind": "巡演",
         "note": "4/5 是加場。"
@@ -317,7 +339,7 @@
         "tba": false,
         "short": "柏林",
         "title": "2027 ATEEZ WORLD TOUR [ZERO TO ALL] IN EUROPE（柏林）",
-        "members": "",
+        "members": [],
         "place": "德國柏林 Uber Arena",
         "kind": "巡演",
         "note": "4/8 是加場。"
@@ -330,7 +352,7 @@
         "tba": false,
         "short": "克拉科夫",
         "title": "2027 ATEEZ WORLD TOUR [ZERO TO ALL] IN EUROPE（克拉科夫）",
-        "members": "",
+        "members": [],
         "place": "波蘭克拉科夫 TAURON Arena",
         "kind": "巡演",
         "note": ""
@@ -343,7 +365,7 @@
         "tba": false,
         "short": "阿姆斯特丹",
         "title": "2027 ATEEZ WORLD TOUR [ZERO TO ALL] IN EUROPE（阿姆斯特丹）",
-        "members": "",
+        "members": [],
         "place": "荷蘭阿姆斯特丹 Ziggo Dome",
         "kind": "巡演",
         "note": ""
@@ -356,7 +378,7 @@
         "tba": false,
         "short": "科隆",
         "title": "2027 ATEEZ WORLD TOUR [ZERO TO ALL] IN EUROPE（科隆）",
-        "members": "",
+        "members": [],
         "place": "德國科隆 LANXESS Arena",
         "kind": "巡演",
         "note": ""
@@ -369,7 +391,7 @@
         "tba": false,
         "short": "安特衛普",
         "title": "2027 ATEEZ WORLD TOUR [ZERO TO ALL] IN EUROPE（安特衛普）",
-        "members": "",
+        "members": [],
         "place": "比利時安特衛普 AFAS Dome",
         "kind": "巡演",
         "note": ""
@@ -382,7 +404,7 @@
         "tba": false,
         "short": "東京巨蛋",
         "title": "2027 ATEEZ WORLD TOUR [ZERO TO ALL] IN JAPAN（東京巨蛋）",
-        "members": "",
+        "members": [],
         "place": "日本東京 東京巨蛋",
         "kind": "巡演",
         "note": "日本加場，台灣時間 17:00 開演（日本 18:00），兩天都是。ATEEZ 第一次登上東京巨蛋。"
@@ -395,7 +417,7 @@
         "tba": true,
         "short": "",
         "title": "2027 ATEEZ WORLD TOUR [ZERO TO ALL] 美洲場",
-        "members": "",
+        "members": [],
         "place": "北美（7–8 月）、南美（9 月）",
         "kind": "巡演",
         "note": "城市、日期和美洲場的正式名稱都還沒公布。"
