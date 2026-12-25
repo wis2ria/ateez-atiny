@@ -73,6 +73,35 @@ content:
                 options:
                   values: [舞台, 巡演, 發行, 電視, YouTube, EVENT]
               - { name: note, label: 補充說明（可留空）, type: text }
+      - name: members
+        label: 成員簡介（獨立分頁 members.html）
+        type: object
+        fields:
+          - { name: lead, label: 標題下的一句話, type: string }
+          - name: sources
+            label: 資料來源（顯示在八張卡片下方）
+            type: object
+            list: true
+            fields:
+              - { name: text, label: 連結前的文字（例如 生日來自）, type: string }
+              - { name: label, label: 連結文字, type: string }
+              - { name: url, label: 網址, type: string }
+          - name: items
+            label: 成員
+            type: object
+            list: true
+            fields:
+              - name: name
+                label: 成員
+                type: select
+                options:
+                  values: [弘中, 星化, 潤浩, 呂尚, 崔傘, 旼琦, 友榮, 鍾浩]
+              - { name: fullName, label: 中文全名（點進去後的標題）, type: string }
+              - { name: korean, label: 韓文名（卡片上）, type: string }
+              - { name: koreanFull, label: 韓文全名（點進去後）, type: string }
+              - { name: birthday, label: 生日（YYYY-MM-DD）, type: string }
+              - { name: role, label: 擔當, type: string }
+              - { name: intro, label: 你的一句話介紹（可留空，留空就不顯示）, type: text }
       - name: tmi
         label: TMI（獨立分頁 tmi.html）
         type: object
