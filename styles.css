@@ -438,6 +438,17 @@ h2 {
   text-decoration: none;
 }
 
+.page-index { display: flex; justify-content: center; flex-wrap: wrap; gap: 0 20px; margin-top: 14px; }
+.page-index[hidden] { display: none; }
+.page-index a { padding: 8px 0; font-size: 14px; color: var(--text-dim); text-decoration: none; }
+.page-index a::after { content: " ↓" / ""; color: var(--accent); }
+.page-index a:hover { color: var(--accent); }
+.page-index a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+#must-watch, #schedule, #more { scroll-margin-top: 24px; }
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.page-index) { scroll-behavior: smooth; }
+}
+
 .hero-button:hover,
 .hero-button:focus-visible {
   background: var(--accent);
