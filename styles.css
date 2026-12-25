@@ -504,7 +504,6 @@ h2 {
   color: var(--text-dim);
 }
 
-.tmi-who { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 6px; font-size: 13px; color: var(--accent); }
 
 .tmi-list {
   display: grid;
