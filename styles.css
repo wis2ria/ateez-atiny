@@ -401,7 +401,41 @@ h2 {
   .mems { font-size: 11px; letter-spacing: 0; }
 }
 
-.tmi { margin-top: 88px; }
+.tmi { margin: 40px 0 72px; }
+
+.hero-sub { padding-bottom: 48px; }
+.hero-lead { margin-top: 22px; color: var(--text-dim); }
+.back-link { color: inherit; text-decoration: none; }
+.back-link:hover { text-decoration: underline; }
+
+.tmi-entry { margin-top: 88px; }
+
+.tmi-entry-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 16px;
+  padding: 22px 24px;
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+  text-decoration: none;
+}
+
+.tmi-entry-link:hover { border-color: var(--accent); }
+
+.tmi-entry-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.tmi-entry-title::after { content: " →"; }
+
+.tmi-entry-note { color: var(--text-dim); font-size: 15px; }
 
 .tmi-list {
   display: grid;

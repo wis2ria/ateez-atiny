@@ -69,10 +69,10 @@ content:
                   values: [舞台, 巡演, 發行, 電視, YouTube, EVENT]
               - { name: note, label: 補充說明（可留空）, type: text }
       - name: tmi
-        label: TMI
+        label: TMI（獨立分頁 tmi.html）
         type: object
         fields:
-          - { name: heading, label: 標題, type: string }
+          - { name: heading, label: 標題（目前分頁固定顯示 TMI，這格沒有用到）, type: string }
           - { name: lead, label: 標題下的一句話, type: string }
           - name: items
             label: TMI 條目

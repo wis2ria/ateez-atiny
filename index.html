@@ -6,7 +6,7 @@
   <title>Sail with ATEEZ</title>
   <meta name="description" content="粉絲整理的 ATEEZ 入門：先看這幾支影片。非官方網站。">
   <meta name="theme-color" content="#0b0d12">
-  <link rel="stylesheet" href="styles.css?v=2026-12-25">
+  <link rel="stylesheet" href="styles.css?v=2026-12-25b">
 </head>
 <body>
   <div id="preview-banner" class="preview-banner" hidden>預覽版：尚未公開</div>
@@ -47,15 +47,14 @@
       <p id="schedule-updated" class="schedule-updated"></p>
     </section>
 
-    <section class="tmi" id="tmi" aria-labelledby="tmi-heading" hidden>
-      <div class="section-head">
-        <h2 id="tmi-heading"></h2>
-        <p id="tmi-lead"></p>
-      </div>
-      <ol id="tmi-list" class="tmi-list"></ol>
+    <section class="tmi-entry" aria-label="TMI">
+      <a class="tmi-entry-link" href="tmi.html">
+        <span class="tmi-entry-title">TMI 時間軸</span>
+        <span class="tmi-entry-note">成員的小日常，照日期排好</span>
+      </a>
     </section>
 
-    <section class="more" aria-labelledby="more-heading">
+    <section class="more" id="more" aria-labelledby="more-heading">
       <h2 id="more-heading"></h2>
       <p id="more-lead"></p>
       <ul id="more-links" class="more-links"></ul>
@@ -67,7 +66,7 @@
     <p id="footer-notice"></p>
   </footer>
 
-  <!-- 改了 app.js 或 styles.css 就更新 ?v= 後面的日期，訪客的瀏覽器才不會用到舊檔。 -->
-  <script src="app.js?v=2026-12-25"></script>
+  <!-- 改了 app.js 或 styles.css 就更新 ?v= 後面的版本，訪客的瀏覽器才不會用到舊檔。 -->
+  <script src="app.js?v=2026-12-25b"></script>
 </body>
 </html>

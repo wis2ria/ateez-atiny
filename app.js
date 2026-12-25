@@ -362,6 +362,11 @@
     return item;
   }
 
+  // 同一份 app.js 給首頁和 TMI 分頁共用：頁面上有哪個區塊才畫哪個。
+  function has(id) {
+    return !!document.getElementById(id);
+  }
+
   function render(data) {
     var site = data.site || {};
     var mustWatch = data.mustWatch || {};
@@ -370,12 +375,20 @@
 
     if (site.name) {
       setText("site-name", site.name);
-      document.title = site.name;
+      var pageTitle = document.body.getAttribute("data-title");
+      document.title = pageTitle ? pageTitle + "｜" + site.name : site.name;
     }
-    document.getElementById("preview-banner").hidden = !site.preview;
+    if (has("preview-banner")) document.getElementById("preview-banner").hidden = !site.preview;
     setText("unofficial-notice", site.unofficialNotice);
     setText("footer-notice", site.footerNotice);
 
+    if (has("must-watch")) renderMustWatch(mustWatch);
+    if (has("schedule")) renderSchedule(data.schedule || {});
+    if (has("tmi")) renderTmi(tmi);
+    if (has("more")) renderMore(more);
+  }
+
+  function renderMustWatch(mustWatch) {
     document.getElementById("must-watch").hidden = mustWatch.hidden === true;
     setText("must-watch-heading", mustWatch.heading);
     setText("must-watch-lead", mustWatch.lead);
@@ -383,16 +396,15 @@
     (mustWatch.videos || []).filter(isShown).forEach(function (video, index) {
       list.appendChild(buildVideo(video, index));
     });
+  }
 
-    renderSchedule(data.schedule || {});
-
+  function renderTmi(tmi) {
     // TMI 時間軸：同一天的排在一起，新的日期在上面，沒填日期的放最後。
     // 同一天裡照資料檔的順序排。
     var tmiItems = (tmi.items || []).filter(function (entry) {
       return entry && typeof entry.title === "string" && isFeatured(entry);
     });
     if (tmiItems.length) {
-      setText("tmi-heading", tmi.heading);
       setText("tmi-lead", tmi.lead);
       var days = {};
       var order = [];
@@ -429,7 +441,9 @@
       });
       document.getElementById("tmi").hidden = false;
     }
+  }
 
+  function renderMore(more) {
     setText("more-heading", more.heading);
     setText("more-lead", more.lead);
     var links = document.getElementById("more-links");
