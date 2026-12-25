@@ -632,6 +632,18 @@
       grid.appendChild(li);
     });
     setText("members-lead", section.lead);
+
+    // 單一成員頁上方的切換列：「全部」回到八張卡片，其他直接換成那位成員。
+    var switcher = document.getElementById("member-switch");
+    var tabs = [];
+    function addTab(key, label) {
+      var tab = el("a", "tmi-chip", label);
+      tab.href = "#" + key;
+      tabs.push({ key: key, link: tab });
+      switcher.appendChild(tab);
+    }
+    addTab("", "全部");
+    profiles.forEach(function (p) { addTab(slug(p), p.mark[1] + " " + p.mark[0]); });
     var sourceLine = document.getElementById("members-source");
     (section.sources || []).filter(function (s) {
       return s && s.label && isSafeLink(s.url);
@@ -664,10 +676,6 @@
     function drawDetail(p) {
       var name = p.mark[0];
       detail.replaceChildren();
-
-      var back = el("a", "member-back", "← 八位成員");
-      back.href = "#";
-      detail.appendChild(back);
 
       var head = el("div", "member-head");
       var emoji = el("span", "member-emoji", p.mark[1]);
@@ -720,18 +728,26 @@
       return title;
     }
 
-    function show(moveFocus) {
+    function show(changed) {
       var key = location.hash.slice(1).toLowerCase();
       var picked = profiles.filter(function (p) { return slug(p) === key; })[0];
+      var switching = !detail.hidden;
       grid.hidden = !!picked;
       document.getElementById("members-source").hidden = !!picked;
       detail.hidden = !picked;
+      switcher.hidden = !picked;
+      tabs.forEach(function (tab) {
+        if (picked && tab.key === key) tab.link.setAttribute("aria-current", "page");
+        else tab.link.removeAttribute("aria-current");
+      });
       document.title = picked ? picked.mark[0] + "｜" + baseTitle : baseTitle;
       if (picked) {
         var title = drawDetail(picked);
-        if (moveFocus) title.focus({ preventScroll: true });
-        detail.scrollIntoView({ block: "start" });
-      } else if (moveFocus) {
+        // 在切換列之間換人時，畫面和焦點都留在原地，可以一直點下去。
+        if (switching) return;
+        if (changed) title.focus({ preventScroll: true });
+        switcher.scrollIntoView({ block: "start" });
+      } else if (changed) {
         window.scrollTo(0, 0);
       }
     }
