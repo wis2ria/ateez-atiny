@@ -389,6 +389,66 @@
       }
     ]
   },
+  "tmi": {
+    "heading": "TMI",
+    "lead": "跟著 ATEEZ 的小日常，照日期排成時間軸。",
+    "items": [
+      {
+        "date": "2026-12-03",
+        "title": "AAA 前夕，四位成員來台聚餐",
+        "text": "為了在高雄舉行的 AAA，ATEEZ 提前來台。崔傘、星化、友榮、鍾浩一起去「讚呀正宗韓式烤肉」吃飯，這是他們點的菜，想吃同款可以照著點。座位是這樣坐的：一邊是鍾浩、崔傘、星化，對面是工作人員、友榮和保鑣。",
+        "details": [
+          "厚切五花肉 8 份",
+          "黃金烘蛋 2 顆",
+          "海鮮煎餅（大份）",
+          "海鮮豆腐湯",
+          "海鮮大醬湯",
+          "可樂 6 罐",
+          "真露燒酒 2 罐",
+          "白飯 4 碗"
+        ],
+        "links": [
+          {
+            "label": "讚呀正宗韓式烤肉（Google 地圖）",
+            "url": "https://maps.app.goo.gl/ErTcPuypYzDBDVjz8"
+          },
+          {
+            "label": "消息來源：點菜（Threads）",
+            "url": "https://www.threads.com/share/BCSVCYZ1k8"
+          },
+          {
+            "label": "消息來源：座位（Threads）",
+            "url": "https://www.threads.com/share/_f2GmjirH"
+          }
+        ],
+        "tier": "精選"
+      },
+      {
+        "date": "2026-12-03",
+        "title": "吃完火鍋，回飯店再叫黑糖珍奶",
+        "text": "潤浩、呂尚、崔傘吃完火鍋，回到飯店後又叫了黑糖珍奶外送。",
+        "links": [
+          {
+            "label": "消息來源（Threads）",
+            "url": "https://www.threads.com/share/_pvku9CmM"
+          }
+        ],
+        "tier": "精選"
+      },
+      {
+        "date": "",
+        "title": "呂尚喜歡吃金針菇",
+        "text": "呂尚喜歡吃金針菇。",
+        "links": [
+          {
+            "label": "消息來源（Threads）",
+            "url": "https://www.threads.com/share/BAUEG256Wj"
+          }
+        ],
+        "tier": "精選"
+      }
+    ]
+  },
   "more": {
     "heading": "想看更多",
     "lead": "喜歡的話，官方頻道上還有很多。",
