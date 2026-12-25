@@ -332,7 +332,11 @@
   function buildTmi(entry) {
     var item = el("li", "tmi-item");
     item.appendChild(el("h3", "tmi-title", entry.title));
-    if (entry.text) item.appendChild(el("p", "tmi-text", entry.text));
+    // 內文跟標題一樣（只差句號）就不重複顯示。
+    var text = String(entry.text || "").trim();
+    if (text && text.replace(/[。.]$/, "") !== entry.title.trim()) {
+      item.appendChild(el("p", "tmi-text", text));
+    }
 
     var details = (entry.details || []).filter(function (d) {
       return typeof d === "string" && d.trim();
