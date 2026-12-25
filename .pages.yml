@@ -153,6 +153,7 @@ content:
               - { name: text, label: 說明（一行一段，可留空）, type: text }
               - { name: songs, label: 代表歌曲（可留空）, type: string }
               - { name: youtubeId, label: YouTube 影片代碼（網址 v= 後面那 11 個字，可留空）, type: string }
+              - { name: startAt, label: 從第幾分幾秒開始播（例如 6:38，可留空）, type: string }
               - name: links
                 label: 連結（消息來源）
                 type: object

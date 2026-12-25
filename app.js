@@ -21,10 +21,17 @@
     return n < 10 ? "0" + n : String(n);
   }
 
+  // 「6:38」或「1:02:03」換成秒數；沒填或格式不對就從頭播。
+  function toSeconds(time) {
+    if (!/^\d+(:[0-5]?\d){1,2}$/.test(time || "")) return 0;
+    return time.split(":").reduce(function (total, part) { return total * 60 + Number(part); }, 0);
+  }
+
   // 影片先顯示成一張可點的卡片，點了才載入 YouTube 播放器，
   // 這樣頁面開得快，訪客沒點之前也不會連到 YouTube。
   function buildPlayer(video) {
     var player = el("div", "player");
+    var start = toSeconds(video.startAt);
     var button = el("button", "player-button");
     button.type = "button";
     button.setAttribute("aria-label", "播放：" + video.title);
@@ -36,7 +43,8 @@
       frame.src =
         "https://www.youtube-nocookie.com/embed/" +
         video.youtubeId +
-        "?autoplay=1&rel=0";
+        "?autoplay=1&rel=0" +
+        (start ? "&start=" + start : "");
       frame.title = video.title;
       frame.allow =
         "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
@@ -982,7 +990,7 @@
       addParagraphs(entry, item.text, "tl-text");
       if (item.songs) entry.appendChild(el("p", "tl-songs", "代表歌曲：" + item.songs));
       if (YOUTUBE_ID.test(item.youtubeId || "")) {
-        var player = buildPlayer({ title: item.title, youtubeId: item.youtubeId });
+        var player = buildPlayer({ title: item.title, youtubeId: item.youtubeId, startAt: item.startAt });
         player.classList.add("tl-player");
         entry.appendChild(player);
       }
