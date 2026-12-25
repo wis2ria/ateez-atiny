@@ -358,7 +358,6 @@
 
   function buildTmi(entry) {
     var item = el("li", "tmi-item");
-    item.appendChild(el("h3", "tmi-title", entry.title));
     var names = tmiMembers(entry);
     if (names.length) {
       var who = el("p", "tmi-who");
@@ -368,6 +367,7 @@
       });
       item.appendChild(who);
     }
+    item.appendChild(el("h3", "tmi-title", entry.title));
     // 內文跟標題一樣（只差句號）就不重複顯示。
     var text = String(entry.text || "").trim();
     if (text && text.replace(/[。.]$/, "") !== entry.title.trim()) {
